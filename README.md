@@ -1,5 +1,7 @@
 # H96 Max V58 unofficial Armbian
 
+[![Checks](https://github.com/relil/h96-max-v58-armbian-unofficial/actions/workflows/check.yml/badge.svg)](https://github.com/relil/h96-max-v58-armbian-unofficial/actions/workflows/check.yml)
+
 Build Armbian for H96 Max V58 with RK3588 and Mali-G610.
 Clone Armbian Builder, then install this repository into the builder.
 

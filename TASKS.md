@@ -20,7 +20,12 @@ GitHub publication follows the checklist below.
 - [x] 3. Add licence texts and contribution templates.
 - [x] 4. Run local validation and check publication files.
 - [x] 5. Push main and configure the GitHub repository.
-- [ ] 6. Check GitHub Actions.
+- [x] 6. Check GitHub Actions.
+
+Repository publication is complete.
+GitHub Actions passes for commit `606dd6e4088f6ef298cd41f04a82bc672493d198`.
+A fresh GitHub clone passes the installation check against the pinned builder.
+No releases or release drafts exist. Release publication remains deferred at the user's request.
 
 ## Completed preparation
 
