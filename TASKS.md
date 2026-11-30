@@ -25,13 +25,18 @@ GitHub publication follows the checklist below.
 Repository publication is complete.
 GitHub Actions passes for commit `606dd6e4088f6ef298cd41f04a82bc672493d198`.
 A fresh GitHub clone passes the installation check against the pinned builder.
-The user authorizes a graphics experiment release. Image and kernel releases remain deferred.
+The graphics experiment release is public. Image and kernel releases remain deferred.
 
 ## Graphics experiment release
 
 - [x] 1. Select and verify graphics packages and corresponding sources.
 - [x] 2. Prepare and verify the release manifest and checksums.
-- [ ] 3. Upload the prerelease and verify GitHub assets.
+- [x] 3. Upload the prerelease and verify GitHub assets.
+
+Published: [experiments-v0.1.0](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/experiments-v0.1.0).
+The prerelease contains 12 graphics packages and three corresponding source archives.
+All 25 GitHub assets match local checksums.
+GitHub Actions passes for release commit `9617893e28f537c679e33b9a071fc3773fe622f1`.
 
 ## Completed preparation
 
