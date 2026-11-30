@@ -5,6 +5,23 @@ The installer rejects another revision and conflicting legacy H96 patches.
 The installer preserves replaced files under `userpatches/.h96-backup/`.
 Run the installer again after changing support files.
 
+## Direct builder commands
+
+Install this repository into the builder first.
+Run these commands from the builder directory:
+
+```bash
+./compile.sh build h96-v58-ubuntu-resolute-gnome PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-minimal PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-hyprland DESKTOP_TIER=full PREFER_DOCKER=yes
+```
+
+The profile name matches `userpatches/config-PROFILE.conf` without the filename prefix and suffix.
+Use the release name in the profile ID.
+The wrapper below also checks installed files and records build parameters.
+
 ## Image variants
 
 Run commands from the support repository:

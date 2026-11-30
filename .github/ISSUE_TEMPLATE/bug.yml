@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a build or device failure.
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board and RAM
+      placeholder: H96 Max V58, RK3588, 8 GiB
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions and profile
+      description: Include the support commit, builder commit, kernel, profile, and desktop tier.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include the exact build or launch command. Remove credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Attach build logs, dmesg, or UART logs. Remove tokens, passwords, and personal data.
+      render: text

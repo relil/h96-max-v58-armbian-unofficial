@@ -11,7 +11,16 @@
 - [x] 9. Finish publication instructions and record remaining hardware checks.
 
 Image builds remain deferred at the user's request.
-GitHub publication remains deferred until the repository is ready.
+GitHub publication follows the checklist below.
+
+## GitHub publication
+
+- [x] 1. Check repository access, files, and existing licences.
+- [x] 2. Complete English and Russian build instructions.
+- [x] 3. Add licence texts and contribution templates.
+- [x] 4. Run local validation and check publication files.
+- [ ] 5. Push main and configure the GitHub repository.
+- [ ] 6. Upload the package prerelease and check GitHub Actions.
 
 ## Completed preparation
 
@@ -29,4 +38,3 @@ The prepared release also collects historical builder packages and corresponding
 - Validate automatic media user selection in a fresh image.
 - Test boot-light behaviour after a complete reboot.
 - Test bootloader USB order on hardware.
-- Push the repository and review the draft release.

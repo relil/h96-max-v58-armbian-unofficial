@@ -2,16 +2,54 @@
 
 Репозиторий добавляет поддержку платы в отдельный клон Armbian Builder.
 
+Плата: H96 Max V58, RK3588, Mali-G610.
+Ядро: Linux 7.3.6. Загрузчик: U-Boot v2026.10.
+
+## Сборка
+
+Установите Git, Python 3, python3-yaml и Docker на сборочном компьютере.
+Запускайте сборку обычным пользователем с доступом к Docker.
+Используйте новый клон сборщика. Установщик отклоняет конфликтующие старые патчи H96.
+
 ```bash
 git clone https://github.com/armbian/build.git armbian-build
 git clone https://github.com/relil/h96-max-v58-armbian-unofficial.git h96
 git -C armbian-build checkout --detach 591920430babfb1ba787cda12749e28079b6f671
 ./h96/install.sh armbian-build
-./h96/build.sh armbian-build ubuntu-resolute-gnome
+cd armbian-build
+./compile.sh build h96-v58-ubuntu-resolute-gnome PREFER_DOCKER=yes
 ```
 
-Установите Git, Python 3, python3-yaml и Docker на сборочном компьютере.
-Запускайте сборку обычным пользователем с доступом к Docker.
+Остальные команды выполняйте из `armbian-build`:
+
+```bash
+./compile.sh build h96-v58-debian-trixie-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-minimal PREFER_DOCKER=yes
+```
+
+Профили `server` и `minimal` создают образы без оболочки.
+Для оболочек доступны наборы приложений `minimal`, `mid`, `full`. По умолчанию используется `mid`.
+
+```bash
+./compile.sh build h96-v58-ubuntu-resolute-gnome DESKTOP_TIER=full PREFER_DOCKER=yes
+```
+
+Сначала выведите команды для всех профилей. Затем запустите последовательную сборку:
+
+```bash
+python3 ../h96/tools/build-all.py . --dry-run
+python3 ../h96/tools/build-all.py . --tier mid
+```
+
+Сборка останавливается при первой ошибке.
+Добавьте `--distribution ubuntu` или `--distribution debian` для выбора одного дистрибутива.
+Обёртка `../h96/build.sh . ПРОФИЛЬ` дополнительно проверяет файлы и сохраняет параметры сборки.
+
+Образы находятся в `output/images/`. Пакеты DEB находятся в `output/debs/`.
+
+## Профили и возможности
 
 Доступны 46 профилей: 38 с оболочками и 8 серверных, включая минимальные.
 Профили охватывают Ubuntu 24.04/26.04 и Debian 13/Forky.
@@ -20,5 +58,26 @@ git -C armbian-build checkout --detach 591920430babfb1ba787cda12749e28079b6f671
 Образы используют штатную Mesa дистрибутива.
 Экспериментальные PanVK и libmali устанавливаются отдельно.
 Разгон GPU отключён по умолчанию.
+
+Конфигурация включает HDMI audio, три ядра NPU Rocket, часы и значки передней панели.
+Подсветка гаснет после загрузки. Загрузчик проверяет USB перед eMMC.
+
+## Проверки и пакеты
+
+Отдельные возможности проверены на H96 Max V58.
+Полный образ с объединёнными настройками пока не собран и не проверен загрузкой.
+Профили прошли проверку конфигурации. Проверка профилей не подтверждает установку пакетов или работу оболочки.
+Forky использует Debian testing. Xmonad имеет статус unsupported в каталоге Armbian.
+
+Готовые пакеты доступны в [Releases](https://github.com/relil/h96-max-v58-armbian-unofficial/releases).
+Исторические пакеты ядра не содержат последних изменений HDMI audio и передней панели.
+Экспериментальные пакеты libmali требуют отдельного совместимого ядра.
+
+## Лицензии
+
+Скрипты и конфигурации проекта используют [GPL-2.0-or-later](LICENSE).
+Файлы DTSI допускают GPL-2.0-or-later или [MIT](LICENSES/MIT.txt).
+Сторонние компоненты сохраняют свои лицензии. libmali сохраняет лицензию ARM.
+Источники и лицензии перечислены в [THIRD_PARTY.md](THIRD_PARTY.md).
 
 [Сборка](docs/BUILD.md) · [Графика](docs/GRAPHICS.md) · [Releases](docs/RELEASES.md) · [Проверки](docs/STATUS.md)

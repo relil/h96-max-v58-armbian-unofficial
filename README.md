@@ -3,6 +3,8 @@
 Build Armbian for H96 Max V58 with RK3588 and Mali-G610.
 Clone Armbian Builder, then install this repository into the builder.
 
+[Русская инструкция](README.ru.md) · [Profiles](docs/PROFILES.md) · [Releases](https://github.com/relil/h96-max-v58-armbian-unofficial/releases)
+
 The configuration targets Linux 7.3.6 and U-Boot v2026.10.
 The repository contains 46 profiles: 38 desktop profiles and eight server profiles.
 Ubuntu releases: 24.04 Noble and 26.04 Resolute.
@@ -18,21 +20,39 @@ git clone https://github.com/armbian/build.git armbian-build
 git clone https://github.com/relil/h96-max-v58-armbian-unofficial.git h96
 git -C armbian-build checkout --detach 591920430babfb1ba787cda12749e28079b6f671
 ./h96/install.sh armbian-build
-./h96/build.sh armbian-build ubuntu-resolute-gnome
+cd armbian-build
+./compile.sh build h96-v58-ubuntu-resolute-gnome PREFER_DOCKER=yes
 ```
 
 Other examples:
 
 ```bash
-./h96/build.sh armbian-build debian-trixie-kde-plasma
-./h96/build.sh armbian-build ubuntu-resolute-server
-./h96/build.sh armbian-build debian-trixie-minimal
-./h96/build.sh armbian-build debian-forky-hyprland --tier full
+./compile.sh build h96-v58-debian-trixie-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-minimal PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-hyprland DESKTOP_TIER=full PREFER_DOCKER=yes
 ```
 
+Run these commands from `armbian-build`.
+The default desktop tier is `mid`. Select `minimal`, `mid`, or `full` to change the applications.
+The `server` and `minimal` profiles contain no desktop.
+
+Build all 46 profiles sequentially:
+
+```bash
+python3 ../h96/tools/build-all.py . --dry-run
+python3 ../h96/tools/build-all.py . --tier mid
+```
+
+The first command lists commands. The second command builds images and stops at the first error.
+Add `--distribution ubuntu` or `--distribution debian` to select one distribution.
+Use `../h96/build.sh . PROFILE` to check installed support files and record build parameters.
+
 Read [all profiles](docs/PROFILES.md), [build instructions](docs/BUILD.md), and [validation status](docs/STATUS.md).
-Images appear in `armbian-build/output/images/`.
-Kernel and bootloader packages appear in `armbian-build/output/debs/`.
+Images appear in `output/images/` within the builder.
+Kernel and bootloader packages appear in `output/debs/` within the builder.
+Use a fresh builder clone. The installer rejects conflicting legacy H96 patches.
 
 ## Board support
 
@@ -65,3 +85,10 @@ The individual features run on H96 Max V58.
 The consolidated publication configuration has no complete image boot test yet.
 Image builds remain deferred. Desktop profile validation does not confirm package installation or desktop sessions.
 Read [the task list](TASKS.md) and [third-party notices](THIRD_PARTY.md).
+
+## Licence
+
+Project scripts and configuration use [GPL-2.0-or-later](LICENSE).
+DTSI files offer GPL-2.0-or-later or [MIT](LICENSES/MIT.txt).
+Third-party files retain their licences. Proprietary libmali retains the ARM licence.
+Read [third-party notices](THIRD_PARTY.md) and [contribution instructions](CONTRIBUTING.md).
