@@ -21,6 +21,34 @@ def sha(path):
     return h.hexdigest()
 
 
+def experiment_assets():
+    selected = []
+
+    def include(directory, item, category):
+        if pathlib.Path(item['file']).name != item['file']:
+            raise RuntimeError('Invalid experiment filename.')
+        path = ROOT / 'dist' / directory / item['file']
+        if not path.is_file() or sha(path) != item['sha256']:
+            raise RuntimeError('Experiment file is missing or differs: ' + item['file'])
+        selected.append((path, category))
+
+    for kind in ['panvk', 'libmali', 'libmali-desktop']:
+        path = ROOT / 'dist/metadata' / (kind + '.json')
+        metadata = json.loads(path.read_text())
+        include('debs', metadata, 'experiment-package')
+        if kind == 'panvk':
+            include('sources', metadata['source'], 'corresponding-source')
+        selected.append((path, 'provenance'))
+    for lock in ['assets.lock.json', 'desktop-assets.lock.json', 'desktop-sources.lock.json']:
+        path = ROOT / 'experiments/libmali' / lock
+        source = lock == 'desktop-sources.lock.json'
+        for item in json.loads(path.read_text()):
+            include('sources' if source else 'debs', item,
+                    'corresponding-source' if source else 'experiment-package')
+        selected.append((path, 'provenance'))
+    return selected
+
+
 def verify(bundle):
     manifest = json.loads((bundle / 'assets/MANIFEST.json').read_text())
     expected = set()
@@ -49,6 +77,9 @@ def verify(bundle):
 def prepare(a):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', a.label):
         raise RuntimeError('Use a simple release label.')
+    experiments = getattr(a, 'experiments_only', False)
+    if experiments and (a.builder or a.historical or a.images or a.file):
+        raise RuntimeError('The experiments-only option cannot include builder files or additional files.')
     revision = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
     if subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain'], text=True).strip():
         raise RuntimeError('Commit repository changes before preparing a release.')
@@ -101,10 +132,14 @@ def prepare(a):
                 item['control'] = dict(line.split(': ', 1) for line in fields.strip().splitlines())
             entries.append(item)
 
-    for directory, category in [('debs', 'experiment-package'), ('sources', 'corresponding-source'), ('images', 'image'), ('metadata', 'provenance')]:
-        for source in sorted((ROOT / 'dist' / directory).glob('*')):
-            if source.is_file():
-                add(source, category)
+    if experiments:
+        for source, category in experiment_assets():
+            add(source, category)
+    else:
+        for directory, category in [('debs', 'experiment-package'), ('sources', 'corresponding-source'), ('images', 'image'), ('metadata', 'provenance')]:
+            for source in sorted((ROOT / 'dist' / directory).glob('*')):
+                if source.is_file():
+                    add(source, category)
     if a.builder:
         builder = a.builder.resolve()
         if not a.historical and not (builder / 'userpatches/h96-installation.json').exists():
@@ -127,7 +162,26 @@ def prepare(a):
             raise RuntimeError('Repository archive creation fails.')
     add(code, 'repository-source')
     notes = bundle / 'RELEASE-NOTES.md'
-    notes.write_text('''# H96 Max V58 unofficial build files
+    notes.write_text('''# Experimental graphics packages for H96 Max V58
+
+Tested hardware: H96 Max V58, RK3588, Mali-G610.
+
+- Alternative PanVK: the preserved driver matches the driver tested on the device.
+- libmali: the vendor driver, kbase DKMS, and launch helpers.
+- Desktop experiment: modified Mesa 27, Xwayland, and the package selection helper.
+
+PanVK uses Panthor and requires glibc 2.38 and libdrm 2.4.124 or newer.
+The libmali desktop packages target Ubuntu 26.04 Resolute.
+libmali requires a separate compatible kernel. Build that kernel before installing the DKMS package.
+The new libmali kernel family awaits a complete build and boot test.
+Select one graphics experiment. Do not install all packages together.
+
+Read [installation instructions](https://github.com/relil/h96-max-v58-armbian-unofficial/blob/main/docs/GRAPHICS.md).
+The release contains source archives, provenance, and original third-party licences.
+Verify downloads with `sha256sum -c SHA256SUMS`.
+
+This prerelease contains no kernels, bootloaders, firmware packages, or disk images.
+''' if experiments else '''# H96 Max V58 unofficial build files
 
 The repository provides 46 profiles: 38 desktop profiles and eight server profiles.
 Desktop tiers include minimal, mid, and full.
@@ -147,6 +201,7 @@ The manifest records the complete file checksum.
 ''')
     add(notes, 'release-notes')
     manifest = {'repository': (ROOT / 'REPOSITORY').read_text().strip(), 'label': a.label,
+                'scope': 'graphics-experiments' if experiments else 'build-artifacts',
                 'support_revision': revision, 'sources': json.loads((ROOT / 'sources.lock.json').read_text()),
                 'assets': entries, 'split_files': originals, 'hardware_scope': 'H96 Max V58 only; see docs/STATUS.md.'}
     (assets / 'MANIFEST.json').write_text(json.dumps(manifest, indent=2) + '\n')
@@ -166,6 +221,7 @@ def main():
     p.add_argument('--images', action='store_true')
     p.add_argument('--file', action='append', type=pathlib.Path, default=[])
     p.add_argument('--output', type=pathlib.Path)
+    p.add_argument('--experiments-only', action='store_true')
     p = commands.add_parser('import')
     p.add_argument('directory', type=pathlib.Path)
     p = commands.add_parser('verify')

@@ -4,6 +4,19 @@ Commit support changes before preparing a release.
 Keep DEB packages and images outside Git history.
 The release tools preserve upstream packages and their licences.
 
+## Graphics experiments only
+
+```bash
+python3 tools/release.py prepare experiments-v0.1.0 --experiments-only
+python3 tools/release.py verify dist/releases/experiments-v0.1.0
+python3 tools/release.py draft dist/releases/experiments-v0.1.0
+```
+
+This selection includes PanVK, libmali, the desktop experiment, corresponding sources, and provenance.
+The selection excludes board services, kernels, bootloaders, firmware, and images.
+The tool checks package and source checksums against metadata and lock files.
+Mark the reviewed draft as a prerelease before publication.
+
 ## Collect a new build
 
 ```bash

@@ -25,7 +25,13 @@ GitHub publication follows the checklist below.
 Repository publication is complete.
 GitHub Actions passes for commit `606dd6e4088f6ef298cd41f04a82bc672493d198`.
 A fresh GitHub clone passes the installation check against the pinned builder.
-No releases or release drafts exist. Release publication remains deferred at the user's request.
+The user authorizes a graphics experiment release. Image and kernel releases remain deferred.
+
+## Graphics experiment release
+
+- [x] 1. Select and verify graphics packages and corresponding sources.
+- [ ] 2. Prepare and verify the release manifest and checksums.
+- [ ] 3. Upload the prerelease and verify GitHub assets.
 
 ## Completed preparation
 
@@ -37,7 +43,7 @@ The prepared release also collects historical builder packages and corresponding
 
 ## Deferred work
 
-- Publish releases and upload packages at the user's request.
+- Publish kernel packages and images after the user's request.
 - Build desktop and server images.
 - Boot each new image and validate its desktop session.
 - Build and boot the new libmali kernel package family.
