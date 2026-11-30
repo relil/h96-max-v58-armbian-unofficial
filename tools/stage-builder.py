@@ -16,7 +16,7 @@ for relative, dest, pattern in [('debs', 'debs', '*.deb'), ('h96-build-records',
         copy_artifact(file, a.output / dest / ((a.prefix + '--' if a.prefix else '') + file.name))
         count += 1
 if a.images:
-    for file in sorted((a.builder / 'output/images').glob('*.img.xz')):
+    for file in sorted((a.builder / 'output/images').rglob('*.img.xz')):
         copy_artifact(file, a.output / 'images' / file.name)
         count += 1
 print('Staged files:', count)

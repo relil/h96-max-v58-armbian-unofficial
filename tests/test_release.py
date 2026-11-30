@@ -4,6 +4,7 @@ import importlib.util
 import json
 import pathlib
 import subprocess
+import sys
 import time
 import unittest
 
@@ -14,6 +15,19 @@ spec.loader.exec_module(release)
 
 
 class ReleaseChecks(unittest.TestCase):
+    def test_stage_nested_batch_images(self):
+        fixture = ROOT / 'work' / ('stage-test-' + str(time.time_ns()))
+        builder = fixture / 'builder'
+        images = builder / 'output/images/h96-max-v58/h96-test'
+        images.mkdir(parents=True)
+        (images / 'desktop.img.xz').write_bytes(b'desktop fixture')
+        (images.parent.parent / 'server.img.xz').write_bytes(b'server fixture')
+        output = fixture / 'staged'
+        subprocess.run([sys.executable, str(ROOT / 'tools/stage-builder.py'), str(builder),
+                        '--output', str(output), '--images'], check=True, capture_output=True)
+        self.assertEqual((output / 'images/desktop.img.xz').read_bytes(), b'desktop fixture')
+        self.assertEqual((output / 'images/server.img.xz').read_bytes(), b'server fixture')
+
     def test_split_roundtrip_and_corruption(self):
         fixture = ROOT / 'work' / ('release-test-' + str(time.time_ns()))
         fixture.mkdir(parents=True)

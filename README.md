@@ -56,6 +56,20 @@ Images appear in `output/images/` within the builder.
 Kernel and bootloader packages appear in `output/debs/` within the builder.
 Use a fresh builder clone. The installer rejects conflicting legacy H96 patches.
 
+Build Ubuntu 26.04 and Debian Forky with every available desktop, plus server and minimal images:
+
+```bash
+../h96/build-desktops.sh . --dry-run
+../h96/build-desktops.sh .
+```
+
+The script installs current support files, checks all 22 profiles, and continues after build failures.
+Forky uses Debian testing.
+Read logs and results in `output/h96-batch/`. Build records appear in `output/h96-build-records/`.
+Each batch stores images in a separate directory under `output/images/h96-max-v58/`.
+Pass proxies through the environment or export variables in the local `h96/.env.proxy` file.
+Git excludes this file.
+
 ## Board support
 
 - USB precedes eMMC in U-Boot's boot order.

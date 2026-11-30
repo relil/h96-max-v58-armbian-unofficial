@@ -17,7 +17,8 @@ def digest(path):
 
 def payload():
     return {str(p.relative_to(ROOT / 'payload')): digest(p)
-            for p in sorted((ROOT / 'payload').rglob('*')) if p.is_file()}
+            for p in sorted((ROOT / 'payload').rglob('*'))
+            if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}
 
 
 def main():

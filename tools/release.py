@@ -152,7 +152,7 @@ def prepare(a):
         for source in sorted((builder / 'output/debs').glob('*.deb')):
             add(source, 'historical-builder-package' if a.historical else 'builder-package')
         if a.images:
-            for source in sorted((builder / 'output/images').glob('*.img.xz')):
+            for source in sorted((builder / 'output/images').rglob('*.img.xz')):
                 add(source, 'historical-image' if a.historical else 'image')
         for source in sorted((builder / 'output/h96-build-records').glob('*.json')):
             add(source, 'build-record')

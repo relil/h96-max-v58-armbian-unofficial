@@ -86,3 +86,15 @@ Physical button and cold-start tests remain pending. No remote is available.
 
 First-boot support is public in commit `a335b181d8ea6c21bb4cf3072110c3be536a9634`.
 [GitHub Actions passes](https://github.com/relil/h96-max-v58-armbian-unofficial/actions/runs/46484294481).
+
+## Current image batch
+
+- [x] 1. Add Ubuntu 26.04 and Debian Forky desktops, server images, and minimal images.
+- [x] 2. Preserve local proxy settings outside Git.
+- [x] 3. Install current support files and check all 22 profiles before building.
+- [x] 4. Record failures and continue with the next profile.
+- [x] 5. Separate batch images and retain release records.
+- [x] 6. Validate the script and update build instructions.
+
+Both installed builders pass the 22-profile batch check.
+Batch and release tests pass. No image builds start during validation.

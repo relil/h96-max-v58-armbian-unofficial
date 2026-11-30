@@ -34,6 +34,8 @@ python3 tools/release.py verify dist/releases/v0.1.0
 Export the libmali kernel from its `7.3__rockchip64-libmali__arm64` source directory when distributing that variant.
 Source archives include tracked changes, additional source files, and the kernel configuration.
 The release also includes a snapshot of this support repository.
+Image collection includes batch directories under `output/images/h96-max-v58/`.
+Check batch results before selecting images for publication.
 
 The manifest records versions, package fields, checksums, source references, and artifact categories.
 The tool splits files larger than 1900 MiB into numbered parts.

@@ -50,6 +50,40 @@ The first command only lists commands.
 The second command builds all 46 profiles.
 Select `--distribution ubuntu` or `--distribution debian` to limit the matrix.
 
+## Current image batch
+
+Run from the builder directory:
+
+```bash
+../h96/build-desktops.sh . --dry-run
+../h96/build-desktops.sh .
+```
+
+The batch contains Ubuntu 26.04 Resolute and Debian Forky testing.
+The batch builds 18 desktop images and four server images, including minimal images.
+The default desktop tier remains `mid`.
+The script installs current support files before building and checks every profile before the first build.
+The dry run checks installed support files without installing files or building images.
+Each batch creates fresh rootfs caches. Kernel and U-Boot caches use the builder's source and patch hashes.
+IR, the front panel, and the boot light remain enabled. GPU overclocking and libmali remain disabled.
+The script continues after build failures and returns a nonzero status if any build fails.
+Read per-profile logs and `results.tsv` under `output/h96-batch/TIMESTAMP/`.
+Read batch images under `output/images/h96-max-v58/h96-TIMESTAMP/`.
+The wrapper records build parameters under `output/h96-build-records/` for release preparation.
+Batch images use separate directories. The installer preserves replaced support files.
+Stop other builds before starting the batch.
+
+For a background build:
+
+```bash
+nohup ../h96/build-desktops.sh . > build-desktops.log 2>&1 < /dev/null &
+tail -f build-desktops.log
+```
+
+Export proxy variables before starting the script.
+Alternatively, add export commands to the ignored support file `.env.proxy`.
+Set `H96_PROXY_FILE` to select another local proxy file.
+
 ## Kernel and bootloader
 
 ```bash

@@ -17,12 +17,10 @@ from profiles import ROOT, inventory, content
 
 
 def sources():
-    result = []
-    for base, directories, files in os.walk(ROOT):
-        directories[:] = [d for d in directories if d not in ['.git', 'work', 'dist', 'artifacts', '__pycache__']]
-        for name in files:
-            result.append(pathlib.Path(base) / name)
-    return sorted(result)
+    names = subprocess.check_output(
+        ['git', '-C', str(ROOT), 'ls-files', '-z', '--cached', '--others', '--exclude-standard'])
+    return sorted(ROOT / os.fsdecode(name) for name in names.split(b'\0')
+                  if name and (ROOT / os.fsdecode(name)).is_file())
 
 
 def validate():
