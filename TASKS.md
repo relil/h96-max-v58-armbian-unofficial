@@ -82,4 +82,7 @@ Physical button and cold-start tests remain pending. No remote is available.
 - [x] 3. Integrate controls and feature flags into every image profile.
 - [x] 4. Update both local builders; preserve five legacy files and replaced payloads.
 - [x] 5. Validate 16 tests, eight overlay cases, runtime controls, and first-boot integration.
-- [ ] 6. Publish changes and updated GitHub instructions.
+- [x] 6. Publish changes and updated GitHub instructions.
+
+First-boot support is public in commit `a335b181d8ea6c21bb4cf3072110c3be536a9634`.
+[GitHub Actions passes](https://github.com/relil/h96-max-v58-armbian-unofficial/actions/runs/46484294481).

@@ -90,7 +90,8 @@ sudo env SYSTEMCTL_SKIP_AUTO_KEXEC=1 SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1 \
 ```
 
 Power-cycle without Reset to return to Armbian.
-MaskROM requires the patched U-Boot and Linux DTB.
+Button entry requires the patched U-Boot.
+Software entry requires the recovery Linux DTB.
 New images contain both components.
 Read [MaskROM instructions](maskrom.md) for verification and recovery details.
 
