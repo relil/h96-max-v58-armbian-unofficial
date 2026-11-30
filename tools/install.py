@@ -42,8 +42,18 @@ def main():
         subprocess.run(git + ['--check', str(patch)], check=True)
         pending.append(patch)
     files = payload()
+    marker = builder / 'userpatches/h96-installation.json'
+    previous = json.loads(marker.read_text())['files'] if marker.is_file() else {}
+    retired = sorted(set(previous) - set(files))
+    for relative in retired:
+        path = builder / relative
+        if not path.resolve().is_relative_to(builder) or path.is_symlink():
+            raise RuntimeError('Invalid retired payload path: ' + relative)
+        if path.exists() and digest(path) != previous[relative]:
+            raise RuntimeError('Retired payload file has local changes: ' + relative)
     if args.dry_run:
-        print(json.dumps({'builder_revision': revision, 'payload_files': len(files), 'builder_patches': len(pending)}))
+        print(json.dumps({'builder_revision': revision, 'payload_files': len(files),
+                          'builder_patches': len(pending), 'retired_files': retired}))
         return
     backup = builder / 'userpatches/.h96-backup' / str(time.time_ns())
 
@@ -58,6 +68,12 @@ def main():
             if line.startswith('+++ b/'):
                 preserve(builder / line[6:])
         subprocess.run(['git', '-C', str(builder), 'apply', str(patch)], check=True)
+    for relative in retired:
+        path = builder / relative
+        if path.exists():
+            dest = backup / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            path.rename(dest)
     for relative, expected in files.items():
         src = ROOT / 'payload' / relative
         dest = builder / relative
@@ -68,7 +84,6 @@ def main():
             raise RuntimeError(f'Payload destination is a symlink: {relative}')
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest)
-    marker = builder / 'userpatches/h96-installation.json'
     preserve(marker)
     marker.write_text(json.dumps({'repository': (ROOT / 'REPOSITORY').read_text().strip(),
                                  'builder_commit': revision, 'files': files,

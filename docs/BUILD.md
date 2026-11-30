@@ -3,6 +3,7 @@
 Use the builder revision from `sources.lock.json`.
 The installer rejects another revision and conflicting legacy H96 patches.
 The installer preserves replaced files under `userpatches/.h96-backup/`.
+The installer also moves retired DTB patches into that backup directory.
 Run the installer again after changing support files.
 
 ## Direct builder commands
@@ -107,6 +108,10 @@ SCMI still reports the nominal 1000 MHz operating point.
 Run `sudo h96-gpu-overclock disable` and reboot to disable the profile.
 
 ## Board feature options
+
+Four user overlays supply HDMI audio, NPU, the front panel, and software MaskROM.
+New images activate these overlays automatically and check their compatibility with the packaged base DTB.
+Read [overlay instructions](OVERLAYS.md) for update behaviour and existing image migration.
 
 IR, the front panel, and the boot light are enabled by default.
 Disable any feature during image creation:

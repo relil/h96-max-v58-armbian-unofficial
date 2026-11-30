@@ -83,8 +83,9 @@ Git excludes this file.
 
 Read [IR remote instructions](docs/ir-remote.md) and [MaskROM instructions](docs/maskrom.md).
 
-Permanent board additions use separate DTSI files.
-The kernel patch adds the DTSI files and includes the local DTSI from the upstream board DTS.
+Board additions use four user DTBO files under `/boot/overlay-user/`.
+Kernel package updates preserve these files. The base DTB must remain compatible.
+Read [overlay instructions](docs/OVERLAYS.md) for migration and kernel update limits.
 The builder installs the front panel and boot light services into new images.
 
 ## First boot and controls
@@ -132,6 +133,6 @@ Read [the task list](TASKS.md) and [third-party notices](THIRD_PARTY.md).
 ## Licence
 
 Project scripts and configuration use [GPL-2.0-or-later](LICENSE).
-DTSI files offer GPL-2.0-or-later or [MIT](LICENSES/MIT.txt).
+Device Tree sources offer GPL-2.0-or-later or [MIT](LICENSES/MIT.txt).
 Third-party files retain their licences. Proprietary libmali retains the ARM licence.
 Read [third-party notices](THIRD_PARTY.md) and [contribution instructions](CONTRIBUTING.md).

@@ -52,7 +52,7 @@ def source_archive(source, dest):
 
 def build(name, version, arch, source, dependencies, description, out, docs=None, maintainers=False):
     stage = ROOT / 'work' / f'{name}-{time.time_ns()}'
-    shutil.copytree(source, stage, symlinks=True)
+    shutil.copytree(source, stage, symlinks=True, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     control = stage / 'DEBIAN'
     control.mkdir()
     (control / 'control').write_text(
@@ -71,6 +71,7 @@ def build(name, version, arch, source, dependencies, description, out, docs=None
         (control / 'postinst').write_text('''#!/bin/sh
 set -e
 if [ "$1" = configure ]; then
+    /usr/sbin/h96-hardware install-overlays
     deb-systemd-helper enable h96-front-panel.service h96-boot-led.service >/dev/null
     if [ -d /run/systemd/system ]; then systemctl daemon-reload; fi
 fi
@@ -119,9 +120,9 @@ def main():
     metadata = out / 'metadata'
     metadata.mkdir(parents=True, exist_ok=True)
     if args.kind == 'support':
-        result = build('h96-board-support', '1.0.0', 'all', ROOT / 'payload/userpatches/overlay/h96/rootfs',
-                       'python3, python3-gi, gir1.2-glib-2.0, kmod, device-tree-compiler, init-system-helpers',
-                       'Front panel clock and boot light for H96 Max V58', out, maintainers=True)
+        result = build('h96-board-support', '1.1.0', 'all', ROOT / 'payload/userpatches/overlay/h96/rootfs',
+                       'python3, python3-gi, gir1.2-glib-2.0, kmod, device-tree-compiler, init-system-helpers, ir-keytable, v4l-utils',
+                       'Device overlays and board services for H96 Max V58', out, maintainers=True)
     elif args.kind == 'panvk':
         if not args.library or not args.source:
             parser.error('PanVK packaging requires --library and --source.')

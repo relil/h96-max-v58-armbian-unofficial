@@ -98,3 +98,15 @@ First-boot support is public in commit `a335b181d8ea6c21bb4cf3072110c3be536a9634
 
 Both installed builders pass the 22-profile batch check.
 Batch and release tests pass. No image builds start during validation.
+
+## User overlays
+
+- [x] 1. Archive the former DTSI sources and DTB patches.
+- [x] 2. Add four DTBO files and automatic activation.
+- [x] 3. Preserve feature controls and retire installed DTB patches safely.
+- [x] 4. Validate overlays against base DTBs and staged images.
+- [x] 5. Update both builders, packages, and GitHub instructions.
+
+Validation passes: 32 tests, 15 overlay cases, and staged installation of support package 1.1.0.
+Both builders contain 84 support files and pass all 22 batch profile checks.
+The test unit remains unchanged. A new image boot remains untested.

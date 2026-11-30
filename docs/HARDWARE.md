@@ -2,6 +2,7 @@
 
 New Ubuntu and Debian images include these features without manual installation.
 Desktop, server, and minimal profiles use the same board support.
+Board additions use [user overlays](OVERLAYS.md), applied before Linux starts.
 
 | Feature | Default behaviour |
 |---|---|
@@ -91,7 +92,7 @@ sudo env SYSTEMCTL_SKIP_AUTO_KEXEC=1 SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1 \
 
 Power-cycle without Reset to return to Armbian.
 Button entry requires the patched U-Boot.
-Software entry requires the recovery Linux DTB.
+Software entry requires the active `h96-maskrom` overlay.
 New images contain both components.
 Read [MaskROM instructions](maskrom.md) for verification and recovery details.
 
@@ -100,6 +101,10 @@ Read [MaskROM instructions](maskrom.md) for verification and recovery details.
 | File | Purpose |
 |---|---|
 | `/boot/armbianEnv.txt` | Saved feature settings through `user_overlays`. |
+| `/boot/overlay-user/h96-hdmi-audio.dtbo` | Enable HDMI audio. |
+| `/boot/overlay-user/h96-npu.dtbo` | Enable Rocket cores, IOMMUs, and board power supplies. |
+| `/boot/overlay-user/h96-front-panel.dtbo` | Add the FD6551 display bus. |
+| `/boot/overlay-user/h96-maskrom.dtbo` | Add the software MaskROM reboot mode. |
 | `/boot/overlay-user/h96-disable-ir.dtbo` | Disable the built-in IR receiver. |
 | `/boot/overlay-user/h96-disable-panel.dtbo` | Disable the dedicated front-panel bus. |
 | `/boot/overlay-user/h96-disable-backlight.dtbo` | Start the shared LED with its trigger and brightness off. |

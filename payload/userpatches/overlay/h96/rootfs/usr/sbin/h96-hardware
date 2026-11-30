@@ -3,6 +3,7 @@
 import argparse
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -10,6 +11,7 @@ import tempfile
 import time
 
 OVERLAYS = {'ir': 'h96-disable-ir', 'panel': 'h96-disable-panel', 'backlight': 'h96-disable-backlight'}
+BASE_OVERLAYS = ('h96-hdmi-audio', 'h96-npu', 'h96-front-panel', 'h96-maskrom')
 SERVICES = {'panel': 'h96-front-panel.service', 'backlight': 'h96-boot-led.service'}
 
 
@@ -33,15 +35,20 @@ def enabled(root, feature):
 
 
 def configure(root, feature, turn_on):
-    path, lines, index, names = environment(root)
-    if not path.is_file() or path.is_symlink():
-        raise ValueError('A regular /boot/armbianEnv.txt file is required.')
+    names = environment(root)[3]
     overlay = OVERLAYS[feature]
     if not turn_on and not (root / 'boot/overlay-user' / (overlay + '.dtbo')).is_file():
         raise ValueError('Missing compiled overlay: ' + overlay)
     updated = [name for name in names if name != overlay]
     if not turn_on:
         updated.append(overlay)
+    write_environment(root, updated)
+
+
+def write_environment(root, updated):
+    path, lines, index, names = environment(root)
+    if not path.is_file() or path.is_symlink():
+        raise ValueError('A regular /boot/armbianEnv.txt file is required.')
     if updated == names:
         return
     value = 'user_overlays=' + ' '.join(updated)
@@ -58,6 +65,73 @@ def configure(root, feature, turn_on):
         temporary = Path(out.name)
     shutil.copymode(path, temporary)
     os.replace(temporary, path)
+
+
+def initialize(root):
+    for name in BASE_OVERLAYS:
+        if not (root / 'boot/overlay-user' / (name + '.dtbo')).is_file():
+            raise ValueError('Missing compiled overlay: ' + name)
+    names = environment(root)[3]
+    write_environment(root, list(BASE_OVERLAYS) + [n for n in names if n not in BASE_OVERLAYS])
+
+
+def validate_overlays(root, names=None, directory=None):
+    _, lines, _, active = environment(root)
+    selected = [line.split('=', 1)[1].strip() for line in lines if line.startswith('fdtfile=')]
+    if len(selected) > 1:
+        raise ValueError('Duplicate fdtfile settings.')
+    name = Path(selected[0] if selected else 'rockchip/rk3588-h96-max-v58.dtb')
+    if name.is_absolute() or '..' in name.parts:
+        raise ValueError('Invalid fdtfile path.')
+    base = root / 'boot/dtb' / name
+    if not base.is_file():
+        raise ValueError('Missing base DTB: ' + str(name))
+    paths = []
+    for overlay in active if names is None else names:
+        if not re.fullmatch(r'[A-Za-z0-9_.+-]+', overlay):
+            raise ValueError('Invalid overlay name: ' + overlay)
+        path = root / 'boot/overlay-user' / (overlay + '.dtbo')
+        if directory is not None and (directory / path.name).is_file():
+            path = directory / path.name
+        if not path.is_file():
+            raise ValueError('Missing compiled overlay: ' + overlay)
+        paths.append(str(path))
+    with tempfile.TemporaryDirectory(prefix='h96-validate-') as work:
+        subprocess.run(['fdtoverlay', '-i', str(base), '-o', str(Path(work) / 'validated.dtb'), *paths], check=True)
+
+
+def install_overlays(root):
+    path = root / 'boot/armbianEnv.txt'
+    if not path.is_file() or path.is_symlink():
+        raise ValueError('A regular /boot/armbianEnv.txt file is required.')
+    environment(root)
+    sources = root / 'usr/share/h96/overlays'
+    for name in BASE_OVERLAYS:
+        if not (sources / (name + '.dts')).is_file():
+            raise ValueError('Missing overlay source: ' + name)
+    directory = root / 'boot/overlay-user'
+    directory.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.h96-compile-', dir=directory) as work:
+        compiled = []
+        for source in sorted(sources.glob('*.dts')):
+            dest = Path(work) / (source.stem + '.dtbo')
+            subprocess.run(['dtc', '-@', '-I', 'dts', '-O', 'dtb', '-o', str(dest), str(source)], check=True)
+            dest.chmod(0o644)
+            compiled.append(dest)
+        for source in compiled:
+            dest = directory / source.name
+            if dest.is_symlink():
+                raise ValueError('An overlay destination is a symlink: ' + dest.name)
+        names = environment(root)[3]
+        validate_overlays(root, list(BASE_OVERLAYS) + [n for n in names if n not in BASE_OVERLAYS], Path(work))
+        for source in compiled:
+            dest = directory / source.name
+            if dest.exists():
+                if dest.read_bytes() == source.read_bytes():
+                    continue
+                shutil.copy2(dest, dest.with_name(dest.name + '.h96-backup-' + str(time.time_ns())))
+            os.replace(source, dest)
+    initialize(root)
 
 
 def blank_panel():
@@ -102,6 +176,9 @@ def main():
     parser.add_argument('--root', type=Path, default=Path('/'))
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('status')
+    sub.add_parser('initialize')
+    sub.add_parser('install-overlays')
+    sub.add_parser('validate-overlays')
     for command in ['enabled', 'enable', 'disable']:
         item = sub.add_parser(command)
         item.add_argument('feature', choices=OVERLAYS)
@@ -119,6 +196,10 @@ def main():
         compatible = Path('/sys/firmware/devicetree/base/compatible').read_bytes().split(b'\0')
         if b'haochuangyi,h96-max-v58' not in compatible:
             raise ValueError('This board is not H96 Max V58.')
+    setup = {'initialize': initialize, 'install-overlays': install_overlays, 'validate-overlays': validate_overlays}
+    if args.command in setup:
+        setup[args.command](root)
+        return
     turn_on = args.command == 'enable'
     configure(root, args.feature, turn_on)
     if root == Path('/'):

@@ -59,10 +59,10 @@ Run from this repository:
 ./build.sh ../armbian-build debian-trixie-server --target kernel
 ```
 
-The board patch includes `rk3588-h96-max-v58-recovery.dtsi` in the Linux DTB.
+The builder activates `/boot/overlay-user/h96-maskrom.dtbo` through `user_overlays`.
 The U-Boot patch fixes device matching, the button threshold, and ADC control DT properties.
 New images receive these changes through the normal builder paths.
-Existing images require updated bootloader and DTB components.
+Existing images require the updated bootloader and recovery overlay.
 
 ## Validation
 
@@ -86,7 +86,7 @@ The backup stays outside Git and releases.
 
 The existing image uses `/boot/overlay-user/h96-maskrom.dtbo`.
 The `user_overlays` setting retains GPU and front-panel overlays.
-New images include the recovery DTSI directly.
+New images also activate the recovery overlay. The base DTB stays independent of the recovery settings.
 
 The test installation updates only the U-Boot FIT at eMMC sector `16384`.
 It preserves SPL, DDR, GPT, and all bytes outside the FIT write.

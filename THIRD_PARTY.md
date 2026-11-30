@@ -1,7 +1,7 @@
 # Third-party notices
 
 Our scripts use GPL-2.0-or-later. Read `LICENSE`.
-DTSI files retain their GPL-2.0-or-later or MIT licensing choice. Read `LICENSES/MIT.txt`.
+Device Tree sources retain their GPL-2.0-or-later or MIT licensing choice. Read `LICENSES/MIT.txt`.
 The Armbian catalog retains GPL-2.0 licensing and upstream comments.
 Mesa files retain their individual licences and copyright notices.
 The PanVK package includes Mesa licences and a complete modified source archive.

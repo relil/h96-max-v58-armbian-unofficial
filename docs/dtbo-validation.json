@@ -1,0 +1,107 @@
+{
+  "result": "PASS",
+  "default_overlays": [
+    "h96-hdmi-audio",
+    "h96-npu",
+    "h96-front-panel",
+    "h96-maskrom"
+  ],
+  "cases": [
+    {
+      "base": "upstream-board",
+      "case": "defaults",
+      "result": "PASS"
+    },
+    {
+      "base": "upstream-board",
+      "case": "ir-off",
+      "result": "PASS"
+    },
+    {
+      "base": "upstream-board",
+      "case": "panel-off",
+      "result": "PASS"
+    },
+    {
+      "base": "upstream-board",
+      "case": "backlight-off",
+      "result": "PASS"
+    },
+    {
+      "base": "upstream-board",
+      "case": "all-off",
+      "result": "PASS"
+    },
+    {
+      "base": "default-board.dtb",
+      "case": "defaults",
+      "result": "PASS"
+    },
+    {
+      "base": "default-board.dtb",
+      "case": "ir-off",
+      "result": "PASS"
+    },
+    {
+      "base": "default-board.dtb",
+      "case": "panel-off",
+      "result": "PASS"
+    },
+    {
+      "base": "default-board.dtb",
+      "case": "backlight-off",
+      "result": "PASS"
+    },
+    {
+      "base": "default-board.dtb",
+      "case": "all-off",
+      "result": "PASS"
+    },
+    {
+      "base": "device-live.dtb",
+      "case": "defaults",
+      "result": "PASS"
+    },
+    {
+      "base": "device-live.dtb",
+      "case": "ir-off",
+      "result": "PASS"
+    },
+    {
+      "base": "device-live.dtb",
+      "case": "panel-off",
+      "result": "PASS"
+    },
+    {
+      "base": "device-live.dtb",
+      "case": "backlight-off",
+      "result": "PASS"
+    },
+    {
+      "base": "device-live.dtb",
+      "case": "all-off",
+      "result": "PASS"
+    }
+  ],
+  "base_files_unchanged": true,
+  "kernel_dtb_patch": false,
+  "boot_tested": false,
+  "date": "2026-11-30",
+  "board": "H96 Max V58",
+  "full_image_boot": "NOT_TESTED",
+  "device_modified": false,
+  "unit_tests": 32,
+  "unit_tests_result": "PASS",
+  "staged_image_defaults": "PASS",
+  "staged_image_disabled_flags": "PASS",
+  "package_installation": "PASS",
+  "package": {
+    "file": "h96-board-support_1.1.0_all.deb",
+    "package": "h96-board-support",
+    "version": "1.1.0",
+    "architecture": "all",
+    "sha256": "8446b329cdbc0d74f3d3577ae05e94a95aa2a9ef7eaf4fac2f7003e2d068f87e"
+  },
+  "builders_checked": 2,
+  "profiles_checked_per_builder": 22
+}

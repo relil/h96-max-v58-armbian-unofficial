@@ -83,13 +83,12 @@ done
                 assert lines['DESKTOP_AVAILABLE'] == 'yes'
                 assert lines['DESKTOP_PACKAGES']
                 desktop_checks += 1
-    patch = ROOT / 'payload/userpatches/kernel/archive/rockchip64-7.3/zzz-h96-v58-board-support.patch'
-    patch_text = patch.read_text()
-    for path in (ROOT / 'board/dts').glob('*.dtsi'):
-        name = '+++ b/arch/arm64/boot/dts/rockchip/' + path.name + '\n'
-        section = patch_text.split(name, 1)[1].split('--- /dev/null\n', 1)[0]
-        added = ''.join(line[1:] for line in section.splitlines(True) if line.startswith('+'))
-        assert added == path.read_text(), path.name
+    patches = ROOT / 'payload/userpatches/kernel/archive/rockchip64-7.3'
+    assert not (patches / 'zzz-h96-v58-board-support.patch').exists()
+    assert not (patches / 'zzz-h96-v58-reboot-mode-binding.patch').exists()
+    overlays = ROOT / 'payload/userpatches/overlay/h96/rootfs/usr/share/h96/overlays'
+    for name in ['h96-hdmi-audio', 'h96-npu', 'h96-front-panel', 'h96-maskrom']:
+        assert '/plugin/;' in (overlays / (name + '.dts')).read_text()
     lock = json.loads((ROOT / 'experiments/panvk/sources.lock.json').read_text())
     assert hashlib.sha256((ROOT / 'experiments/panvk/features.patch').read_bytes()).hexdigest() == lock['patch_sha256']
     units = ROOT / 'work' / f'unit-check-{time.time_ns()}'
