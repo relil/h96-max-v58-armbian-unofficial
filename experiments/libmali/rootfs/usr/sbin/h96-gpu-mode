@@ -1,0 +1,79 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+import argparse
+import gzip
+import os
+import pathlib
+import shutil
+import subprocess
+import time
+
+parser = argparse.ArgumentParser()
+parser.add_argument('mode', choices=['panthor', 'libmali', 'status'])
+parser.add_argument('kernel', nargs='?')
+parser.add_argument('--dry-run', action='store_true')
+a = parser.parse_args()
+if a.mode == 'status':
+    print(subprocess.check_output(['uname', '-r'], text=True).strip())
+    subprocess.run(['mali-switch', 'status'], check=True)
+    raise SystemExit(0)
+if not a.kernel or '/' in a.kernel or a.kernel.startswith('.'):
+    parser.error('Specify the installed kernel release.')
+release = a.kernel
+boot = pathlib.Path('/boot')
+files = {name: boot / f'{name}-{release}' for name in ['vmlinuz', 'initrd.img', 'uInitrd']}
+files['dtb'] = boot / f'dtb-{release}'
+for file in files.values():
+    if not file.exists():
+        raise SystemExit(f'Required boot file is absent: {file}')
+for name in ['Image', 'vmlinuz', 'initrd.img', 'uInitrd', 'dtb']:
+    path = boot / name
+    if path.exists() and not path.is_symlink():
+        raise SystemExit(f'Boot path is a regular file: {path}')
+module = 'valhall_kbase' if a.mode == 'libmali' else 'panthor'
+subprocess.run(['modinfo', '-k', release, module], check=True, stdout=subprocess.DEVNULL)
+print(f'Next boot: {release}, {module}.')
+if a.dry_run:
+    raise SystemExit(0)
+if os.geteuid() != 0:
+    raise SystemExit('Run with sudo.')
+backup = pathlib.Path('/var/backups/h96-gpu-mode') / str(time.time_ns())
+backup.mkdir(parents=True)
+for file in [boot / n for n in ['Image', 'vmlinuz', 'initrd.img', 'uInitrd', 'dtb']] + [
+        pathlib.Path('/etc/modprobe.d/blacklist-rk-gpu.conf'), pathlib.Path('/etc/ld.so.conf.d/00-aarch64-mali.conf')]:
+    if file.exists() or file.is_symlink():
+        shutil.copy2(file, backup / file.name, follow_symlinks=False)
+image = files['vmlinuz']
+with image.open('rb') as f:
+    compressed = f.read(2) == b'\x1f\x8b'
+if compressed:
+    raw = boot / f'Image-{release}'
+    if raw.exists():
+        shutil.copy2(raw, backup / raw.name)
+    prepared = backup / 'prepared-Image'
+    with gzip.open(image, 'rb') as src, prepared.open('wb') as dst:
+        shutil.copyfileobj(src, dst)
+    with prepared.open('rb') as f:
+        header = f.read(64)
+    if header[56:60] != b'ARM\x64':
+        raise SystemExit('The prepared kernel is not an ARM64 Image.')
+    shutil.copy2(prepared, raw)
+    image = raw
+if a.mode == 'libmali':
+    subprocess.run(['mali-switch', 'mali'], check=True)
+else:
+    linker = pathlib.Path('/etc/ld.so.conf.d/00-aarch64-mali.conf')
+    if linker.exists():
+        linker.rename(backup / '00-aarch64-mali.conf.disabled')
+    pathlib.Path('/etc/modprobe.d/blacklist-rk-gpu.conf').write_text('blacklist valhall_kbase\n')
+    subprocess.run(['ldconfig'], check=True)
+subprocess.run(['update-initramfs', '-u', '-k', release], check=True)
+for name, target in dict(files, Image=image).items():
+    link = boot / name
+    if link.exists() and not link.is_symlink():
+        raise SystemExit(f'Boot path is a regular file. The backup is available: {link}')
+    temporary = boot / f'.h96-{name}-{time.time_ns()}'
+    temporary.symlink_to(target.name)
+    temporary.replace(link)
+os.sync()
+print('Reboot to apply. Backup: ' + str(backup))

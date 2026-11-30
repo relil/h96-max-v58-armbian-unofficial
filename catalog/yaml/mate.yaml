@@ -1,0 +1,136 @@
+name: mate
+description: "MATE - traditional GNOME 2 desktop"
+display_manager: lightdm
+status: community
+
+tiers:
+  minimal:
+    packages:
+      - mate-desktop-environment
+      - mate-desktop-environment-extras
+      - lightdm
+      - slick-greeter
+      - xserver-xorg
+      - blueman
+      - bluez
+      - bluez-tools
+      - network-manager-gnome
+      - dbus-x11
+      - dmz-cursor-theme
+      - evince
+      - fonts-ubuntu
+      - gnome-disk-utility
+      - gnome-system-monitor
+      - gtk2-engines
+      - gtk2-engines-murrine
+      - gtk2-engines-pixbuf
+      - gvfs-backends
+      - libpam-gnome-keyring
+      - lm-sensors
+      - numix-gtk-theme
+      - numix-icon-theme
+      - numix-icon-theme-circle
+      - pavucontrol
+      - printer-driver-all
+      - pulseaudio
+      - pulseaudio-module-bluetooth
+      - spice-vdagent
+      - system-config-printer
+      - viewnior
+      - xdg-user-dirs
+      - xdg-user-dirs-gtk
+    packages_remove:
+      - brisk-menu
+      - mate-applet-trash
+    packages_uninstall:
+      - mate-indicator-applet
+      - mate-indicator-applet-common
+
+releases:
+  bookworm:
+    architectures: [arm64, amd64, armhf]
+    packages:
+      - accountsservice
+      - libu2f-udev
+
+  trixie:
+    architectures: [arm64, amd64, armhf, riscv64]
+    packages:
+      - accountsservice
+      - libu2f-udev
+      - pipewire-audio
+      - pipewire-pulse
+      - wireplumber
+    packages_remove:
+      - pulseaudio
+      - pulseaudio-module-bluetooth
+
+  noble:
+    architectures: [arm64, amd64, armhf, riscv64]
+    packages:
+      - polkitd
+      - pkexec
+      - libu2f-udev
+    packages_uninstall:
+      - ubuntu-session
+
+  forky:
+    # Debian 14 — pipewire replaces pulseaudio (same as trixie).
+    architectures: [arm64, amd64, armhf, riscv64]
+    packages:
+      # evince is not in forky. papers replaces it.
+      - papers
+      # Debian renamed network-manager-gnome.
+      - network-manager-applet
+      - nm-connection-editor
+      - accountsservice
+      - pipewire-audio
+      - pipewire-pulse
+      - wireplumber
+    packages_remove:
+      - evince
+      - network-manager-gnome
+      - pulseaudio
+      - pulseaudio-module-bluetooth
+
+  sid:
+    # Debian unstable — pipewire replaces pulseaudio (same as trixie/forky).
+    # Includes loong64, which is a sid-only Armbian arch.
+    architectures: [arm64, amd64, armhf, riscv64, loong64]
+    packages:
+      - network-manager-applet
+      - nm-connection-editor
+      - accountsservice
+      - pipewire-audio
+      - pipewire-pulse
+      - wireplumber
+    packages_remove:
+      - network-manager-gnome
+      - pulseaudio
+      - pulseaudio-module-bluetooth
+
+  # ── Ubuntu 22.04 LTS / 25.10 / 26.04 ──────────────────────────────
+
+  jammy:
+    # Ubuntu 22.04 LTS — polkit split available via SRU;
+    # pulseaudio remains default on jammy.
+    architectures: [arm64, amd64, armhf, riscv64]
+    packages:
+      - polkitd
+      - pkexec
+      - libu2f-udev
+    packages_uninstall:
+      - ubuntu-session
+
+  resolute:
+    # Ubuntu 26.04 LTS — same as questing; pavumeter still absent.
+    architectures: [arm64, amd64, armhf, riscv64]
+    packages:
+      - polkitd
+      - pkexec
+      - libfido2-1
+    packages_remove:
+      # pavumeter remains absent from the Ubuntu archive (dropped in plucky).
+      - pavumeter
+    packages_uninstall:
+      - ubuntu-session

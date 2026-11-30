@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "npu_cores": 3,
+  "npu_iommus": 3,
+  "hdmi_audio": true,
+  "front_panel": true,
+  "digit_grids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "icons": 5,
+  "overclock_default": false,
+  "boot_tested": false
+}

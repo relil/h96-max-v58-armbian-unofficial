@@ -1,0 +1,12 @@
+[Unit]
+Description=H96 boot light
+After=armbian-led-state.service systemd-udev-trigger.service
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/h96-boot-led
+RemainAfterExit=yes
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+Source: https://github.com/armbian/configng
+Revision: b15de3d79cdef24e0497ab7c5ac094c2b901f6b9
+Licence: GPL-2.0
+The parser and YAML files retain their upstream comments.

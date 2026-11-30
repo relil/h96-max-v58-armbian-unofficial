@@ -1,0 +1,69 @@
+# Build instructions
+
+Use the builder revision from `sources.lock.json`.
+The installer rejects another revision and conflicting legacy H96 patches.
+The installer preserves replaced files under `userpatches/.h96-backup/`.
+Run the installer again after changing support files.
+
+## Image variants
+
+Run commands from the support repository:
+
+```bash
+./install.sh ../armbian-build
+./build.sh ../armbian-build ubuntu-resolute-gnome
+./build.sh ../armbian-build debian-trixie-xfce --tier minimal
+./build.sh ../armbian-build ubuntu-resolute-server
+./build.sh ../armbian-build debian-trixie-minimal
+```
+
+The desktop tier selects applications. The server minimal profile selects a smaller image without a desktop.
+Xmonad retains the catalog's unsupported status.
+Forky uses Debian testing.
+The excluded catalog records unavailable combinations.
+
+Build every profile later:
+
+```bash
+python3 tools/build-all.py ../armbian-build --dry-run
+python3 tools/build-all.py ../armbian-build --tier mid
+```
+
+The first command only lists commands.
+The second command builds all 46 profiles.
+Select `--distribution ubuntu` or `--distribution debian` to limit the matrix.
+
+## Kernel and bootloader
+
+```bash
+./build.sh ../armbian-build debian-trixie-server --target kernel
+./build.sh ../armbian-build debian-trixie-server --target uboot
+```
+
+The builder retains DEB packages in `output/debs/`.
+The wrapper records build inputs and exit status under `output/h96-build-records/`.
+USB boot requires a working bootloader on a medium accessible to BootROM.
+
+## Optional GPU profile
+
+```bash
+./build.sh ../armbian-build ubuntu-resolute-gnome --gpu-overclock
+```
+
+The optional overlay raises the top GPU voltage to 918750 microvolts.
+The tested board reaches approximately 1200 MHz under load through adaptive PVTPLL operation.
+SCMI still reports the nominal 1000 MHz operating point.
+Run `sudo h96-gpu-overclock disable` and reboot to disable the profile.
+
+## Network proxy
+
+Pass proxy settings through the environment.
+The support repository stores no proxy credentials.
+Use the `build` command with `PREFER_DOCKER=yes` when calling `compile.sh` directly.
+Avoid the explicit `docker` command in this pinned builder revision.
+
+## Source versions
+
+The builder, desktop catalog, kernel, and Armbian firmware references are pinned.
+Distribution repositories still provide current packages.
+The complete build is not a snapshot of every APT dependency.

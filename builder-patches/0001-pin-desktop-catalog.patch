@@ -1,0 +1,32 @@
+--- a/lib/functions/configuration/config-desktop.sh
++++ b/lib/functions/configuration/config-desktop.sh
+@@ -48,7 +48,7 @@
+ 	# happily cache-hit a pre-configng-change rootfs. Hoisting the
+ 	# fetch up here makes the clone authoritative for every
+ 	# BUILD_DESKTOP=yes invocation.
+-	fetch_from_repo "https://github.com/armbian/configng" "armbian-configng" "branch:main"
++	fetch_from_repo "https://github.com/armbian/configng" "armbian-configng" "commit:b15de3d79cdef24e0497ab7c5ac094c2b901f6b9"
+ 
+ 	local configng_dir="${SRC}/cache/sources/armbian-configng"
+ 	local yaml_dir="${configng_dir}/tools/modules/desktops/yaml"
+--- a/lib/functions/cli/cli-jsoninfo.sh
++++ b/lib/functions/cli/cli-jsoninfo.sh
+@@ -131,7 +131,7 @@
+ 		# runs, otherwise the desktop build matrix will be empty.
+ 		if [[ ! -f "${ALL_USERSPACE_INVENTORY_FILE}" ]]; then
+ 			display_alert "Fetching armbian-configng" "for desktop inventory" "info"
+-			fetch_from_repo "https://github.com/armbian/configng" "armbian-configng" "branch:main"
++			fetch_from_repo "https://github.com/armbian/configng" "armbian-configng" "commit:b15de3d79cdef24e0497ab7c5ac094c2b901f6b9"
+ 			display_alert "Generating userspace inventory" "all_userspace_inventory.json" "info"
+ 			run_host_command_logged "${PYTHON3_VARS[@]}" "${PYTHON3_INFO[BIN]}" "${INFO_TOOLS_DIR}"/userspace-inventory.py ">" "${ALL_USERSPACE_INVENTORY_FILE}"
+ 		fi
+--- a/lib/functions/rootfs/rootfs-create.sh
++++ b/lib/functions/rootfs/rootfs-create.sh
+@@ -244,6 +244,7 @@
+ 	if [[ $BUILD_DESKTOP == "yes" ]]; then
+ 		display_alert "Installing desktop via armbian-config" "${DESKTOP_ENVIRONMENT} tier=${DESKTOP_TIER:-mid}" "info"
+ 		chroot_sdcard_apt_get_install armbian-config
++		run_host_command_logged cp -a "${SRC}/cache/sources/armbian-configng/tools/modules/desktops/." "${SDCARD}/usr/share/armbian-config/desktops/"
+ 		chroot_sdcard "SUDO_USER= DEBIAN_FRONTEND=noninteractive DIALOG=read armbian-config --api module_desktops install de=${DESKTOP_ENVIRONMENT} tier=${DESKTOP_TIER:-mid} mode=build"
+ 	fi
+ 

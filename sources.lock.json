@@ -1,0 +1,24 @@
+{
+  "builder": {
+    "url": "https://github.com/armbian/build.git",
+    "commit": "591920430babfb1ba787cda12749e28079b6f671"
+  },
+  "desktop_catalog": {
+    "url": "https://github.com/armbian/configng.git",
+    "commit": "b15de3d79cdef24e0497ab7c5ac094c2b901f6b9"
+  },
+  "kernel": {
+    "url": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+    "ref": "tag:v7.3.6",
+    "version": "7.3.6",
+    "commit": "1a0388846138eda9f6eb4258ff227a223afc2f52"
+  },
+  "uboot": {
+    "url": "https://github.com/u-boot/u-boot.git",
+    "ref": "tag:v2026.10"
+  },
+  "firmware": {
+    "url": "https://github.com/armbian/firmware.git",
+    "commit": "db8cc456dad5ad511b04f8a5130acda392cad20b"
+  }
+}

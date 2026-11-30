@@ -1,0 +1,2 @@
+# Empty selects the first user session with UID >= 1000.
+H96_MEDIA_USER=

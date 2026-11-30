@@ -1,0 +1,16 @@
+{
+  "mesa_base": "5a07217f034b3e50d8c7c7794f97a2df1742613b",
+  "feature_stack": "5b87b74d3e2580d5816e7f2c629f6f016a462f28",
+  "hi5808": "87c4151b29f12dd0162d12b148624e76f0ace0e0",
+  "kernel_backend": "panthor",
+  "prefix": "/opt/panvk-h96",
+  "archives": {
+    "mesa-base.tar.gz": "5b1fadb9f8d790ef9adc36c37c115634b8cc051c9cded05a31d941671f1cec2e",
+    "zenith-rc3.tar.gz": "2962b580636e41fab591cb4a7c104dc63e624c796f7b59b3724575cb6d90a9a6",
+    "steamos.tar.gz": "47a2823a267800699a904fe38bebf991c3a37777d7ed7e22c3a8bea74f1124c6"
+  },
+  "upstream_url": "https://gitlab.freedesktop.org/mesa/mesa.git",
+  "patch_sha256": "f639bfe6aa1c8efad7cb057daf0b580ae62e466a64319354dfd60eb1b34bea76",
+  "tested_library_sha256": "e0acadad2b012fc96e3935a7ddff8131a89e6f3b74ede401f1cc38f9dd229226",
+  "build_revision": "647ebad3b8988bdb42b5ef50cbc1ad61fde839c7"
+}

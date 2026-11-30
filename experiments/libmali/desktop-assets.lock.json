@@ -1,0 +1,37 @@
+[
+  {
+    "file": "libegl-mesa0_27.0.0.git202610251245.e737139f66-1+armbian1.2+cix202611282143.resolute_arm64.deb",
+    "url": "https://github.com/ginkage/mesa-cix/releases/download/v27.0.0-git202610251245.e737139f66-1-armbian1.2-cix202611282143-resolute-9c5a07f/libegl-mesa0_27.0.0.git202610251245.e737139f66-1%2Barmbian1.2%2Bcix202611282143.resolute_arm64.deb",
+    "sha256": "7bc4b6eed27bd0998ef9f25efdd5186944a96f770805f7f07cef5b50318daf8b"
+  },
+  {
+    "file": "libgbm1_27.0.0.git202610251245.e737139f66-1+armbian1.2+cix202611282143.resolute_arm64.deb",
+    "url": "https://github.com/ginkage/mesa-cix/releases/download/v27.0.0-git202610251245.e737139f66-1-armbian1.2-cix202611282143-resolute-9c5a07f/libgbm1_27.0.0.git202610251245.e737139f66-1%2Barmbian1.2%2Bcix202611282143.resolute_arm64.deb",
+    "sha256": "87be0b5399d8d4fdef042cea694a717fbb3717a6299863f247d3bfec71e1cb86"
+  },
+  {
+    "file": "libgl1-mesa-dri_27.0.0.git202610251245.e737139f66-1+armbian1.2+cix202611282143.resolute_arm64.deb",
+    "url": "https://github.com/ginkage/mesa-cix/releases/download/v27.0.0-git202610251245.e737139f66-1-armbian1.2-cix202611282143-resolute-9c5a07f/libgl1-mesa-dri_27.0.0.git202610251245.e737139f66-1%2Barmbian1.2%2Bcix202611282143.resolute_arm64.deb",
+    "sha256": "25fbba33ad00a45deeb602de7b2c522dbedced63de71d727d1d57469e5859ea5"
+  },
+  {
+    "file": "libglx-mesa0_27.0.0.git202610251245.e737139f66-1+armbian1.2+cix202611282143.resolute_arm64.deb",
+    "url": "https://github.com/ginkage/mesa-cix/releases/download/v27.0.0-git202610251245.e737139f66-1-armbian1.2-cix202611282143-resolute-9c5a07f/libglx-mesa0_27.0.0.git202610251245.e737139f66-1%2Barmbian1.2%2Bcix202611282143.resolute_arm64.deb",
+    "sha256": "e828ce39d2872701b4e91cd2e9e17859f198294b9e1252a079111ec8f61cf588"
+  },
+  {
+    "file": "mesa-libgallium_27.0.0.git202610251245.e737139f66-1+armbian1.2+cix202611282143.resolute_arm64.deb",
+    "url": "https://github.com/ginkage/mesa-cix/releases/download/v27.0.0-git202610251245.e737139f66-1-armbian1.2-cix202611282143-resolute-9c5a07f/mesa-libgallium_27.0.0.git202610251245.e737139f66-1%2Barmbian1.2%2Bcix202611282143.resolute_arm64.deb",
+    "sha256": "600d0540874e1f31c3e508a5199a75708f971b9289877d2646225860d7676104"
+  },
+  {
+    "file": "mesa-vulkan-drivers_27.0.0.git202610251245.e737139f66-1+armbian1.2+cix202611282143.resolute_arm64.deb",
+    "url": "https://github.com/ginkage/mesa-cix/releases/download/v27.0.0-git202610251245.e737139f66-1-armbian1.2-cix202611282143-resolute-9c5a07f/mesa-vulkan-drivers_27.0.0.git202610251245.e737139f66-1%2Barmbian1.2%2Bcix202611282143.resolute_arm64.deb",
+    "sha256": "0147c9cd1b699bd34d78e5b971a02442fafbc8e10f924c153dad9ac694e23ffc"
+  },
+  {
+    "file": "xwayland_24.1.10-1+cixmali6_arm64.deb",
+    "url": "https://github.com/ginkage/xserver/releases/download/v2-24.1.10-1-cixmali6-ace3c02/xwayland_24.1.10-1%2Bcixmali6_arm64.deb",
+    "sha256": "328848d0edabce2296e4629c01c810edb93097314a34c0641ed0abd58526cd3e"
+  }
+]

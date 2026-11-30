@@ -1,0 +1,27 @@
+#!/usr/bin/python3
+import pathlib
+import signal
+import subprocess
+import threading
+import time
+
+led = pathlib.Path('/sys/class/leds/blue:status')
+stop = threading.Event()
+for sig in [signal.SIGTERM, signal.SIGINT]:
+    signal.signal(sig, lambda *_: stop.set())
+deadline = time.monotonic() + 60
+while not (led / 'brightness').exists():
+    if stop.wait(.25):
+        raise SystemExit(0)
+    if time.monotonic() >= deadline:
+        raise RuntimeError('Ambient LED is absent')
+try:
+    (led / 'trigger').write_text('heartbeat')
+    while not stop.is_set():
+        state = subprocess.run(['systemctl', 'is-system-running'], capture_output=True, text=True).stdout.strip()
+        if state in ['running', 'degraded', 'stopping', 'offline']:
+            break
+        stop.wait(.5)
+finally:
+    (led / 'trigger').write_text('none')
+    (led / 'brightness').write_text('0')

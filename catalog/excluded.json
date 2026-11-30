@@ -1,0 +1,186 @@
+[
+  {
+    "distribution": "ubuntu",
+    "release": "noble",
+    "name": "bianbu",
+    "description": "Bianbu - SpacemiT RISC-V desktop",
+    "display_manager": "gdm3",
+    "status": "unsupported",
+    "available": false,
+    "architectures": [
+      "riscv64"
+    ]
+  },
+  {
+    "distribution": "ubuntu",
+    "release": "noble",
+    "name": "deepin",
+    "description": "Deepin - DDE desktop environment",
+    "display_manager": "lightdm",
+    "status": "community",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "ubuntu",
+    "release": "noble",
+    "name": "hyprland",
+    "description": "Hyprland - dynamic tiling Wayland compositor",
+    "display_manager": "sddm",
+    "status": "supported",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "ubuntu",
+    "release": "noble",
+    "name": "kde-neon",
+    "description": "KDE Neon - latest Plasma from KDE repos (Ubuntu only)",
+    "display_manager": "sddm",
+    "status": "unsupported",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "ubuntu",
+    "release": "resolute",
+    "name": "bianbu",
+    "description": "Bianbu - SpacemiT RISC-V desktop",
+    "display_manager": "gdm3",
+    "status": "unsupported",
+    "available": false,
+    "architectures": [
+      "riscv64"
+    ]
+  },
+  {
+    "distribution": "ubuntu",
+    "release": "resolute",
+    "name": "budgie",
+    "description": "Budgie - elegant desktop from Solus project",
+    "display_manager": "lightdm",
+    "status": "community",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "ubuntu",
+    "release": "resolute",
+    "name": "deepin",
+    "description": "Deepin - DDE desktop environment",
+    "display_manager": "lightdm",
+    "status": "community",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "ubuntu",
+    "release": "resolute",
+    "name": "hyprland",
+    "description": "Hyprland - dynamic tiling Wayland compositor",
+    "display_manager": "sddm",
+    "status": "supported",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "ubuntu",
+    "release": "resolute",
+    "name": "kde-neon",
+    "description": "KDE Neon - latest Plasma from KDE repos (Ubuntu only)",
+    "display_manager": "sddm",
+    "status": "unsupported",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "ubuntu",
+    "release": "resolute",
+    "name": "lxqt",
+    "description": "LXQt - lightweight Qt desktop",
+    "display_manager": "sddm",
+    "status": "community",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "debian",
+    "release": "trixie",
+    "name": "bianbu",
+    "description": "Bianbu - SpacemiT RISC-V desktop",
+    "display_manager": "gdm3",
+    "status": "unsupported",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "debian",
+    "release": "trixie",
+    "name": "deepin",
+    "description": "Deepin - DDE desktop environment",
+    "display_manager": "lightdm",
+    "status": "community",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "debian",
+    "release": "trixie",
+    "name": "hyprland",
+    "description": "Hyprland - dynamic tiling Wayland compositor",
+    "display_manager": "sddm",
+    "status": "supported",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "debian",
+    "release": "trixie",
+    "name": "kde-neon",
+    "description": "KDE Neon - latest Plasma from KDE repos (Ubuntu only)",
+    "display_manager": "sddm",
+    "status": "unsupported",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "debian",
+    "release": "forky",
+    "name": "bianbu",
+    "description": "Bianbu - SpacemiT RISC-V desktop",
+    "display_manager": "gdm3",
+    "status": "unsupported",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "debian",
+    "release": "forky",
+    "name": "budgie",
+    "description": "Budgie - elegant desktop from Solus project",
+    "display_manager": "lightdm",
+    "status": "community",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "debian",
+    "release": "forky",
+    "name": "deepin",
+    "description": "Deepin - DDE desktop environment",
+    "display_manager": "lightdm",
+    "status": "community",
+    "available": false,
+    "architectures": []
+  },
+  {
+    "distribution": "debian",
+    "release": "forky",
+    "name": "kde-neon",
+    "description": "KDE Neon - latest Plasma from KDE repos (Ubuntu only)",
+    "display_manager": "sddm",
+    "status": "unsupported",
+    "available": false,
+    "architectures": []
+  }
+]

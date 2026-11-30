@@ -1,0 +1,130 @@
+name: bianbu
+description: "Bianbu - SpacemiT RISC-V desktop"
+display_manager: gdm3
+status: unsupported
+repo:
+  # SpacemiT's K1 RISC-V archive is a frozen per-release snapshot — the
+  # suite path encodes the snapshot version (v2.3 on noble, v3.0 on
+  # resolute), so the per-release `repo_suite` override below carries
+  # that piece. Components are wider than the default `[main]` because
+  # SpacemiT mirrors all four Ubuntu components.
+  url: "https://archive.spacemit.com/bianbu/"
+  components: [main, universe, restricted, multiverse]
+  key_url: "https://archive.spacemit.com/bianbu/bianbu-archive-keyring.gpg"
+  keyring: "/usr/share/keyrings/bianbu-archive-keyring.gpg"
+  # APT pin preferences — Bianbu's archive ships a Mesa fork (24.01bbx)
+  # with the PVR DRI backend that GNOME Shell needs on the SpacemiT K1.
+  # The upstream Mesa in the distro archive lacks that backend, so the
+  # whole Mesa/EGL/DRM stack must be resolved from archive.spacemit.com.
+  #
+  # We pin by archive hostname rather than by Suite/Origin: Bianbu's
+  # Release files set `Suite:` to the full snapshot path
+  # (e.g. `noble/snapshots/v2.3`), which changes every snapshot bump,
+  # and the snapshot version is encoded per release in this file's
+  # `releases:` block — pinning by host stays correct across version
+  # bumps. Priority >1000 lets apt downgrade if the distro archive
+  # ever ships a newer Mesa.
+  preferences:
+    # Glob-based to cover both runtime libs and their -dev variants. Mesa's
+    # internal packaging uses strict =-version dependencies between the
+    # runtime and the -dev side, so pinning only the runtime makes any
+    # request for a -dev package (transitively, e.g. via bianbu-development
+    # in the full tier) unsatisfiable. Pinning the full glob keeps every
+    # Mesa-stack version coherent.
+    #
+    # Bianbu doesn't ship every name these globs match (e.g. libxatracker*,
+    # libegl1-amdgpu-mesa-drivers); those entries are inert — apt only
+    # applies the pin when the package actually exists in the pinned
+    # archive, otherwise it resolves at default priority.
+    - packages:
+        - "libgl1*"      # libgl1, libgl1-mesa-dri, libgl1-mesa-dev, libgl1-amber-dri
+        - "libegl*"      # libegl1, libegl-mesa0, libegl-dev, libegl1-mesa-dev
+        - "libglx*"      # libglx0, libglx-mesa0, libglx-dev
+        - "libgbm*"      # libgbm1, libgbm-dev
+        - "libglvnd*"    # libglvnd0, libglvnd-dev, libglvnd-core-dev
+        - "libgles*"     # libgles1, libgles2, libgles-dev, libgles2-mesa-dev
+        - "libosmesa*"   # libosmesa6, libosmesa6-dev
+        - "libglapi*"    # libglapi-mesa
+        - "libdrm*"      # libdrm2, libdrm-{amdgpu1,common,nouveau2,radeon1,dev}
+        - "mesa-*"       # mesa-{vulkan,vdpau}-drivers, mesa-common-dev
+      origin_host: archive.spacemit.com
+      priority: 1001
+
+    # Bianbu/SpacemiT-exclusive packages: keep them winning from the archive
+    # (priority >1000). They have no Ubuntu counterpart, so this is mostly
+    # belt-and-suspenders, but it also protects any that share a name with an
+    # Ubuntu package (as the Mesa fork above does).
+    - packages:
+        - "bianbu-*"          # bianbu-desktop*, bianbu-standard, bianbu-development
+        - "img-gpu-powervr"   # PowerVR GPU userspace
+        - "k1x-*"             # k1x-vpu-firmware, k1x-cam
+        - "spacemit-*"        # spacemit-uart-bt, spacemit-modules-usrload
+      origin_host: archive.spacemit.com
+      priority: 1001
+
+    # No catch-all pin for the host. A pin below 500 makes apt reinstall
+    # every package that the archive and Ubuntu ship with the same version,
+    # on every run. It also blocks the Bianbu K1 rebuilds (ffmpeg, gstreamer,
+    # gnome-session, qt5 ...). The noble suites below carry no Ubuntu copies.
+
+tiers:
+  minimal:
+    packages:
+      # bare-bones DE + SpacemiT K1 hardware enablement
+      - bianbu-desktop-minimal-en
+      - img-gpu-powervr
+      - k1x-vpu-firmware
+      - spacemit-uart-bt
+      - spacemit-modules-usrload
+      # Mesa/EGL from Bianbu (24.01bbx) — contains the PVR DRI backend
+      # that GNOME Shell needs (libEGL → Mesa DRI → img-gpu-powervr).
+      # The upstream Mesa in Armbian does not ship this backend.
+      - libegl-mesa0
+      - libglapi-mesa
+      - libgbm1
+      - libgl1-mesa-dri
+      - libglx-mesa0
+      - mesa-vulkan-drivers
+    packages_uninstall:
+      # GNOME's first-run wizard (Welcome / account setup) is pulled in
+      # as a dep of Bianbu's GNOME stack. Armbian images already do
+      # their own first-boot user setup via the firstrun service, so
+      # the GNOME wizard is redundant and confuses users with a second
+      # account-creation prompt. Purged after install.
+      - gnome-initial-setup
+  mid:
+    packages:
+      # fuller desktop + optional camera stack
+      - bianbu-desktop
+      - bianbu-desktop-en
+      - bianbu-standard
+      - k1x-cam
+  full:
+    packages:
+      # extra locale + development tooling
+      - bianbu-desktop-zh
+      - bianbu-development
+
+releases:
+  # Each snapshot fans out across five flavors (base, -security,
+  # -updates, -porting, -customization) plus a floating bianbu-v<X>-
+  # updates channel. All six sources share url/keyring/components,
+  # only the suite path differs.
+  noble:
+    architectures: [riscv64]
+    # Only the Bianbu suites. base, -security and -updates copy Ubuntu
+    # with the same versions, and some copies are broken (libnettle8t64).
+    repo_suite:
+      - "noble-porting/snapshots/v2.3"
+      - "noble-customization/snapshots/v2.3"
+      - "bianbu-v2.3-updates"
+
+  resolute:
+    architectures: [riscv64]
+    repo_suite:
+      - "resolute/snapshots/v3.0"
+      - "resolute-security/snapshots/v3.0"
+      - "resolute-updates/snapshots/v3.0"
+      - "resolute-porting/snapshots/v3.0"
+      - "resolute-customization/snapshots/v3.0"
+      - "bianbu-v3.0-updates"

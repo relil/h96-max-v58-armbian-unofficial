@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "libmali_patches": [
+    {
+      "patch": "zzz-libmali-0002-drm-rockchip-expose-render-node.patch",
+      "result": "PASS"
+    },
+    {
+      "patch": "zzz-libmali-0003-dma-buf-system-heap-add-system-uncached.patch",
+      "result": "PASS"
+    },
+    {
+      "patch": "zzz-libmali-0004-drm-rockchip-vop2-rk3588-cluster-linear.patch",
+      "result": "PASS"
+    }
+  ],
+  "front_panel_patch": "PASS",
+  "uboot_patch": "PASS"
+}

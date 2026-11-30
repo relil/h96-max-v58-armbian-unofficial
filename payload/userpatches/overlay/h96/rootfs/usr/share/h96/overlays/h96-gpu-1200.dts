@@ -1,0 +1,12 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "rockchip,rk3588";
+	fragment@0 {
+		target-path = "/opp-table-gpu/opp-1000000000";
+		__overlay__ {
+			opp-microvolt = <918750 918750 918750>;
+		};
+	};
+};

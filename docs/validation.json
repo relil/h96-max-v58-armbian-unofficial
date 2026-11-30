@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "source_files": 137,
+  "profiles": 46,
+  "desktop_tier_checks": 114,
+  "server_profiles": 8,
+  "images_built": 0,
+  "hardware_boot_test": false
+}

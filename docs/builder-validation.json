@@ -1,0 +1,192 @@
+{
+  "result": "PASS",
+  "profiles": [
+    {
+      "profile": "h96-v58-ubuntu-noble-budgie",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-cinnamon",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-enlightenment",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-gnome",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-i3-wm",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-kde-plasma",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-lxqt",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-mate",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-xfce",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-xmonad",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-server",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-noble-minimal",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-cinnamon",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-enlightenment",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-gnome",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-i3-wm",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-kde-plasma",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-mate",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-xfce",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-xmonad",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-server",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ubuntu-resolute-minimal",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-budgie",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-cinnamon",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-enlightenment",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-gnome",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-i3-wm",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-kde-plasma",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-lxqt",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-mate",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-xfce",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-xmonad",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-server",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-trixie-minimal",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-cinnamon",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-enlightenment",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-gnome",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-hyprland",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-i3-wm",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-kde-plasma",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-lxqt",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-mate",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-xfce",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-xmonad",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-server",
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-debian-forky-minimal",
+      "result": "PASS"
+    }
+  ],
+  "libmali_family": "rockchip64-libmali",
+  "images_built": 0,
+  "kernel_binaries_built": 0
+}

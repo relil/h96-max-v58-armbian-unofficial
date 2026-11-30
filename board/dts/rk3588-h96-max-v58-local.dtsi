@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3588-h96-max-v58-audio.dtsi"
+#include "rk3588-h96-max-v58-npu.dtsi"
+#include "rk3588-h96-max-v58-display.dtsi"

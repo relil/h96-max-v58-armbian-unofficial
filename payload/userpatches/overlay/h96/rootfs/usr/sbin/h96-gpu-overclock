@@ -1,0 +1,62 @@
+#!/usr/bin/python3
+import json
+import mmap
+import os
+import pathlib
+import shutil
+import struct
+import sys
+import time
+
+if os.geteuid() != 0:
+    raise SystemExit('Run with sudo.')
+mode = sys.argv[1] if len(sys.argv) > 1 else 'status'
+env = pathlib.Path('/boot/armbianEnv.txt')
+name = 'h96-gpu-1200'
+lines = env.read_text().splitlines()
+overlays = next((line.split('=', 1)[1].split() for line in lines if line.startswith('user_overlays=')), [])
+if mode in ['enable', 'disable']:
+    backup = pathlib.Path('/var/backups/h96-gpu-overclock')
+    backup.mkdir(exist_ok=True)
+    if mode == 'enable':
+        if not pathlib.Path('/boot/overlay-user/h96-gpu-1200.dtbo').is_file():
+            raise SystemExit('GPU overlay is absent.')
+        if name not in overlays:
+            overlays.append(name)
+    else:
+        overlays = [value for value in overlays if value != name]
+    updated = [line for line in lines if not line.startswith('user_overlays=')]
+    updated.append('user_overlays=' + ' '.join(overlays))
+    content = '\n'.join(updated) + '\n'
+    if content != env.read_text():
+        shutil.copy2(env, backup / f'armbianEnv.txt.{time.time_ns()}')
+        env.write_text(content)
+        os.sync()
+    print('GPU overlay ' + ('enabled.' if mode == 'enable' else 'disabled.'))
+    print('Reboot to apply.')
+elif mode == 'status':
+    gpu = pathlib.Path('/sys/class/devfreq/fb000000.gpu')
+    power = pathlib.Path('/sys/devices/platform/fb000000.gpu/power/control')
+    original = power.read_text().strip()
+    power.write_text('on')
+    try:
+        if (power.parent / 'runtime_status').read_text().strip() != 'active':
+            raise SystemExit('GPU power is inactive.')
+        fd = os.open('/dev/mem', os.O_RDONLY | os.O_SYNC)
+        try:
+            with mmap.mmap(fd, 4096, mmap.MAP_SHARED, mmap.PROT_READ, offset=0xfd5a0000) as mem:
+                mhz = struct.unpack_from('<I', mem, 0x18)[0]
+            with mmap.mmap(fd, 4096, mmap.MAP_SHARED, mmap.PROT_READ, offset=0xfd7c0000) as mem:
+                pvtpll = bool(struct.unpack_from('<I', mem, 0x578)[0] & (1 << 14))
+        finally:
+            os.close(fd)
+        voltage = None
+        for p in pathlib.Path('/sys/class/regulator').glob('regulator.*'):
+            if (p / 'name').read_text().strip() == 'vdd_gpu_s0':
+                voltage = int((p / 'microvolts').read_text())
+        opp = pathlib.Path('/sys/firmware/devicetree/base/opp-table-gpu/opp-1000000000/opp-microvolt')
+        print(json.dumps({'overlay_configured': name in overlays, 'live_opp_uv': list(struct.unpack('>3I', opp.read_bytes())), 'gpu': {n: (gpu / n).read_text().strip() for n in ['cur_freq', 'min_freq', 'max_freq', 'governor']}, 'pvtpll_selected': pvtpll, 'pvtpll_counter_mhz': mhz, 'voltage_uv': voltage, 'gpu_temperature_c': int(pathlib.Path('/sys/class/thermal/thermal_zone5/temp').read_text()) / 1000}, indent=2))
+    finally:
+        power.write_text(original)
+else:
+    raise SystemExit('Usage: h96-gpu-overclock {status|enable|disable}')

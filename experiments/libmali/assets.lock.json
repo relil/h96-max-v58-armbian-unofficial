@@ -1,0 +1,12 @@
+[
+  {
+    "file": "libmali-valhall-g610-g29p1_1.10-1+rk2_arm64.deb",
+    "url": "https://github.com/ginkage/libmali-rockchip/releases/download/v1.10-1%2Brk2-0672895/libmali-valhall-g610-g29p1_1.10-1%2Brk2_arm64.deb",
+    "sha256": "5ffc31f41e852dd152462066264f847b0d99f7e69cc3286a3b57d68b9fc7d71a"
+  },
+  {
+    "file": "mali-valhall-g610-dkms_1.0.1_all.deb",
+    "url": "https://github.com/ginkage/mali-dkms/releases/download/v1.0.1-b2fceb4/mali-valhall-g610-dkms_1.0.1_all.deb",
+    "sha256": "9932b1506cb7f2e97e7f1577a0b95fd3f7ada3bc4bcf3a3c6dec191cf1144050"
+  }
+]

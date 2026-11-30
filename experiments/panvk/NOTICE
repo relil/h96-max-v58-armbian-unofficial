@@ -1,0 +1,7 @@
+Mesa: https://gitlab.freedesktop.org/mesa/mesa
+Feature patches: https://github.com/zenithblue-oss/panvk-kbase-android
+Additional fixes: https://github.com/Hi5808/steamos-mainline
+Source revisions appear in sources.lock.json.
+The feature patch retains source copyright and licence notices.
+Mesa files retain their individual licences.
+The release source archive includes the complete modified source and licences.

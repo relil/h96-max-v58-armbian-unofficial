@@ -1,0 +1,12 @@
+/work/
+/dist/
+/artifacts/
+__pycache__/
+*.pyc
+*.deb
+*.img
+*.img.xz
+*.dtb
+*.dtbo
+.env
+.env.*
