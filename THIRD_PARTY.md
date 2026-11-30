@@ -23,3 +23,4 @@ The kbase package includes its source and GPL notices.
 | libmali Xwayland | https://github.com/ginkage/xserver |
 
 Exact revisions and checksums appear in the lock files.
+`experiments/libmali/desktop-sources.lock.json` records source archives for the upstream Mesa and Xwayland packages.

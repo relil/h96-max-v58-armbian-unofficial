@@ -49,7 +49,11 @@ def validate():
             raise RuntimeError('A device address appears in ' + str(path.relative_to(ROOT)))
     subprocess.run([sys.executable, str(ROOT / 'tools/profiles.py'), '--check'], check=True)
     if shutil.which('shellcheck'):
-        subprocess.run(['shellcheck', '-S', 'error', '-e', 'SC1091', *map(str, shell)], check=True)
+        fragments = [p for p in shell if p.suffix == '.conf']
+        scripts = [p for p in shell if p.suffix != '.conf']
+        for options, paths in [([], scripts), (['--shell=bash'], fragments)]:
+            if paths:
+                subprocess.run(['shellcheck', '-S', 'error', '-e', 'SC1091', *options, *map(str, paths)], check=True)
     profiles, _ = inventory()
     assert json.loads((ROOT / 'profiles.json').read_text()) == profiles
     desktop_checks = 0

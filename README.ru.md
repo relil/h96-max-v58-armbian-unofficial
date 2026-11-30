@@ -69,7 +69,7 @@ python3 ../h96/tools/build-all.py . --tier mid
 Профили прошли проверку конфигурации. Проверка профилей не подтверждает установку пакетов или работу оболочки.
 Forky использует Debian testing. Xmonad имеет статус unsupported в каталоге Armbian.
 
-Готовые пакеты доступны в [Releases](https://github.com/relil/h96-max-v58-armbian-unofficial/releases).
+Публикация пакетов в [Releases](https://github.com/relil/h96-max-v58-armbian-unofficial/releases) пока отложена.
 Исторические пакеты ядра не содержат последних изменений HDMI audio и передней панели.
 Экспериментальные пакеты libmali требуют отдельного совместимого ядра.
 

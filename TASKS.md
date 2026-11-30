@@ -19,8 +19,8 @@ GitHub publication follows the checklist below.
 - [x] 2. Complete English and Russian build instructions.
 - [x] 3. Add licence texts and contribution templates.
 - [x] 4. Run local validation and check publication files.
-- [ ] 5. Push main and configure the GitHub repository.
-- [ ] 6. Upload the package prerelease and check GitHub Actions.
+- [x] 5. Push main and configure the GitHub repository.
+- [ ] 6. Check GitHub Actions.
 
 ## Completed preparation
 
@@ -32,6 +32,7 @@ The prepared release also collects historical builder packages and corresponding
 
 ## Deferred work
 
+- Publish releases and upload packages at the user's request.
 - Build desktop and server images.
 - Boot each new image and validate its desktop session.
 - Build and boot the new libmali kernel package family.

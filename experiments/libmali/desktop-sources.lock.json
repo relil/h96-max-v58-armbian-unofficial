@@ -1,0 +1,14 @@
+[
+  {
+    "file": "h96-libmali-mesa-cix-9c5a07f-source.tar.gz",
+    "url": "https://codeload.github.com/ginkage/mesa-cix/tar.gz/9c5a07ffcd7004648be5d10238125213ebae4420",
+    "revision": "9c5a07ffcd7004648be5d10238125213ebae4420",
+    "sha256": "65efe1093e85775ed92d7165141cdbf7e59f83225b9c8be24ffa1161f340be52"
+  },
+  {
+    "file": "h96-libmali-xserver-ace3c02-source.tar.gz",
+    "url": "https://codeload.github.com/ginkage/xserver/tar.gz/ace3c025e301421bfbc4196913ab2324a6e822f2",
+    "revision": "ace3c025e301421bfbc4196913ab2324a6e822f2",
+    "sha256": "d4ca576781b94bb79883fa885a9fb2aeef7082c2934b3aed474e09595285247b"
+  }
+]
