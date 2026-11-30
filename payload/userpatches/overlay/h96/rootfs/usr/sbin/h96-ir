@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+CATALOG = Path('/usr/share/h96/ir/profiles.json')
+CONFIG = Path('/etc/h96-ir/rc_maps.cfg')
+
+
+def receiver(requested):
+    compatible = Path('/sys/firmware/devicetree/base/compatible').read_bytes().split(b'\0')
+    if b'haochuangyi,h96-max-v58' not in compatible:
+        raise ValueError('This board is not H96 Max V58.')
+    found = []
+    for path in Path('/sys/class/rc').glob('rc*'):
+        if requested and path.name != requested:
+            continue
+        if path.resolve().parent.parent.name != 'ir-receiver':
+            continue
+        if 'DRV_NAME=gpio_ir_recv' in (path / 'uevent').read_text().splitlines():
+            found.append(path.name)
+    if len(found) != 1:
+        raise ValueError('Select one built-in receiver with --device rcN.')
+    return found[0]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--device')
+    sub = parser.add_subparsers(dest='command', required=True)
+    sub.add_parser('list')
+    sub.add_parser('status')
+    sub.add_parser('enable')
+    sub.add_parser('disable')
+    choose = sub.add_parser('select')
+    choose.add_argument('profile')
+    choose.add_argument('--temporary', action='store_true')
+    args = parser.parse_args()
+    if args.command in ['enable', 'disable']:
+        subprocess.run(['h96-hardware', args.command, 'ir'], check=True)
+        return
+    catalog = json.loads(CATALOG.read_text())
+    if args.command == 'list':
+        for profile in catalog['profiles']:
+            suffix = ' [default]' if profile['id'] == catalog['default'] else ''
+            print(f"{profile['id']:<20} {profile['label']}{suffix}")
+        return
+    device = receiver(args.device)
+    if args.command == 'status':
+        subprocess.run(['ir-keytable', '-s', device], check=True)
+        print(CONFIG.read_text(), end='')
+        return
+    if os.geteuid() != 0:
+        raise ValueError('Run select with sudo.')
+    matches = [p for p in catalog['profiles'] if p['id'] == args.profile]
+    if len(matches) != 1:
+        raise ValueError('Unknown profile. Run h96-ir list.')
+    keymap = Path(matches[0]['keymap'])
+    if not keymap.is_file():
+        raise ValueError('Missing keymap. Install ir-keytable: ' + str(keymap))
+    try:
+        subprocess.run(['ir-keytable', '-s', device, '-c', '-w', str(keymap)], check=True)
+    except subprocess.CalledProcessError:
+        if CONFIG.exists():
+            subprocess.run(['ir-keytable', '-s', device, '-a', str(CONFIG)], check=False)
+        raise
+    if not args.temporary:
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        if CONFIG.exists():
+            shutil.copy2(CONFIG, CONFIG.with_name(CONFIG.name + '.backup-' + str(time.time_ns())))
+        CONFIG.write_text('# Selected by h96-ir.\ngpio_ir_recv rc-empty ' + str(keymap) + '\n')
+    print('Selected ' + args.profile + ' on ' + device + '.')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(str(error), file=sys.stderr)
+        sys.exit(1)

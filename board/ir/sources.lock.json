@@ -1,0 +1,23 @@
+{
+  "android_archive": {
+    "url": "https://github.com/ophub/amlogic-s9xxx-armbian/files/14064247/rk3588-h96-max-v58.zip",
+    "sha256": "4d1169dadce3cc56d2f469903739f38a45c0eec33863e71b6c8efdc60ac25bdb",
+    "dts_sha256": "116df1d20420c1aca5e74fd335059a28851fa1ad3e1893ab8d07b220eb642647"
+  },
+  "vendor_dtb": {
+    "url": "https://github.com/Scrumpper/H96_MAX_V58_Unofficial-Armbian/blob/d67e6be6b394466d7633a5f4ea9ee32c384fa4cc/dtb/pinned/rk3588-h96-max-v58.dtb",
+    "sha256": "54b446ea1af895071626f0ec7d3112dd10e65e13ad74ba904e523d0e16cd3436"
+  },
+  "rockchip_driver": {
+    "commit": "77168c8d5ab82399f65a80e9f807b50ba37cf483",
+    "url": "https://raw.githubusercontent.com/rockchip-linux/kernel/77168c8d5ab82399f65a80e9f807b50ba37cf483/drivers/input/remotectl/rockchip_pwm_remotectl.c",
+    "sha256": "6942e3dddbc81452aab77a8bbc088a1684fff2740b0ea5b136fcbd976524a4a0",
+    "command_format": "inverted command byte; scandata >> 8",
+    "duplicate_policy": "first match"
+  },
+  "android_vendor_tables_equal": true,
+  "input_header": {
+    "linux": "7.3.6",
+    "sha256": "c51a642306313045e83b853c729902eadf50856c3af5e260bbfc762e54e798ae"
+  }
+}

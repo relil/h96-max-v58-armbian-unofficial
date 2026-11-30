@@ -4,6 +4,7 @@ After=armbian-led-state.service systemd-udev-trigger.service
 
 [Service]
 Type=simple
+ExecCondition=/usr/sbin/h96-hardware enabled backlight
 ExecStart=/usr/sbin/h96-boot-led
 RemainAfterExit=yes
 TimeoutStopSec=5

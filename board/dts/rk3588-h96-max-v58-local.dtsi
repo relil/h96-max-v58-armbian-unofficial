@@ -2,3 +2,4 @@
 #include "rk3588-h96-max-v58-audio.dtsi"
 #include "rk3588-h96-max-v58-npu.dtsi"
 #include "rk3588-h96-max-v58-display.dtsi"
+#include "rk3588-h96-max-v58-recovery.dtsi"

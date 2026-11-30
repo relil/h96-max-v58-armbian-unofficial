@@ -1,0 +1,107 @@
+{
+  "default": "h96-v58",
+  "profiles": [
+    {
+      "id": "h96-v58-4040",
+      "label": "V58 vendor 0x4040",
+      "keymap": "/etc/rc_keymaps/h96-v58-4040.toml",
+      "origin": "stock-derived"
+    },
+    {
+      "id": "h96-v58-ff00",
+      "label": "V58 vendor 0xff00",
+      "keymap": "/etc/rc_keymaps/h96-v58-ff00.toml",
+      "origin": "stock-derived"
+    },
+    {
+      "id": "h96-v58-1dcc",
+      "label": "V58 vendor 0x1dcc",
+      "keymap": "/etc/rc_keymaps/h96-v58-1dcc.toml",
+      "origin": "stock-derived"
+    },
+    {
+      "id": "h96-v58-fe01",
+      "label": "V58 vendor 0xfe01",
+      "keymap": "/etc/rc_keymaps/h96-v58-fe01.toml",
+      "origin": "stock-derived"
+    },
+    {
+      "id": "h96-v58-7f80",
+      "label": "V58 vendor 0x7f80",
+      "keymap": "/etc/rc_keymaps/h96-v58-7f80.toml",
+      "origin": "stock-derived"
+    },
+    {
+      "id": "h96-v58-fd01",
+      "label": "V58 vendor 0xfd01",
+      "keymap": "/etc/rc_keymaps/h96-v58-fd01.toml",
+      "origin": "stock-derived"
+    },
+    {
+      "id": "h96-v58",
+      "label": "V58 combined; H96/X96/MXQ variants",
+      "keymap": "/etc/rc_keymaps/h96-v58.toml",
+      "origin": "stock-derived"
+    },
+    {
+      "id": "h96-v58-vendor",
+      "label": "V58 original Android keycodes",
+      "keymap": "/etc/rc_keymaps/h96-v58-vendor.toml",
+      "origin": "stock-derived"
+    },
+    {
+      "id": "x96max",
+      "label": "X96 Max",
+      "keymap": "/usr/lib/udev/rc_keymaps/x96max.toml",
+      "origin": "distribution"
+    },
+    {
+      "id": "tanix_tx3mini",
+      "label": "Tanix TX3 Mini",
+      "keymap": "/usr/lib/udev/rc_keymaps/tanix_tx3mini.toml",
+      "origin": "distribution"
+    },
+    {
+      "id": "tanix_tx5max",
+      "label": "Tanix TX5 Max",
+      "keymap": "/usr/lib/udev/rc_keymaps/tanix_tx5max.toml",
+      "origin": "distribution"
+    },
+    {
+      "id": "beelink_gs1",
+      "label": "Beelink GS1",
+      "keymap": "/usr/lib/udev/rc_keymaps/beelink_gs1.toml",
+      "origin": "distribution"
+    },
+    {
+      "id": "beelink_mxiii",
+      "label": "Beelink MXIII",
+      "keymap": "/usr/lib/udev/rc_keymaps/beelink_mxiii.toml",
+      "origin": "distribution"
+    },
+    {
+      "id": "mecool_kii_pro",
+      "label": "Mecool KII Pro",
+      "keymap": "/usr/lib/udev/rc_keymaps/mecool_kii_pro.toml",
+      "origin": "distribution"
+    },
+    {
+      "id": "mecool_kiii_pro",
+      "label": "Mecool KIII Pro",
+      "keymap": "/usr/lib/udev/rc_keymaps/mecool_kiii_pro.toml",
+      "origin": "distribution"
+    },
+    {
+      "id": "minix_neo",
+      "label": "Minix Neo",
+      "keymap": "/usr/lib/udev/rc_keymaps/minix_neo.toml",
+      "origin": "distribution"
+    },
+    {
+      "id": "khadas",
+      "label": "Khadas",
+      "keymap": "/usr/lib/udev/rc_keymaps/khadas.toml",
+      "origin": "distribution"
+    }
+  ]
+}

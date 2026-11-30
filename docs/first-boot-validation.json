@@ -1,0 +1,63 @@
+{
+  "result": "PASS",
+  "runtime_controls": {
+    "ir": "PASS",
+    "panel": "PASS",
+    "backlight": "PASS"
+  },
+  "boot_environment_restored": true,
+  "edid_unchanged": true,
+  "ir_scancodes_restored": 123,
+  "panel_active_restored": true,
+  "cold_boot_disabled_overlays": "NOT_TESTED",
+  "date": "2026-11-30",
+  "board": "H96 Max V58",
+  "unit_tests": 16,
+  "unit_tests_result": "PASS",
+  "staged_image_defaults": "PASS",
+  "staged_image_disabled_flags": "PASS",
+  "overlay_checks": [
+    {
+      "base": "default-board",
+      "feature": "ir",
+      "result": "PASS"
+    },
+    {
+      "base": "default-board",
+      "feature": "panel",
+      "result": "PASS"
+    },
+    {
+      "base": "default-board",
+      "feature": "backlight",
+      "result": "PASS"
+    },
+    {
+      "base": "default-board",
+      "feature": "all-off",
+      "result": "PASS"
+    },
+    {
+      "base": "device-live",
+      "feature": "ir",
+      "result": "PASS"
+    },
+    {
+      "base": "device-live",
+      "feature": "panel",
+      "result": "PASS"
+    },
+    {
+      "base": "device-live",
+      "feature": "backlight",
+      "result": "PASS"
+    },
+    {
+      "base": "device-live",
+      "feature": "all-off",
+      "result": "PASS"
+    }
+  ],
+  "full_new_image_boot": "NOT_TESTED",
+  "physical_ir_buttons": "NOT_TESTED"
+}

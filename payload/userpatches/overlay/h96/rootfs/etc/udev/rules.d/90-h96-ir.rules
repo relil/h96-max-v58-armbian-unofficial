@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", SUBSYSTEMS=="platform", KERNELS=="ir-receiver", PROGRAM=="/usr/bin/grep -zqxF haochuangyi,h96-max-v58 /sys/firmware/devicetree/base/compatible", ENV{.h96_ir}="1"
+ACTION=="add", ENV{.h96_ir}=="1", SUBSYSTEMS=="rc", PROGRAM=="/usr/sbin/h96-hardware enabled ir", ENV{.h96_rc_sysdev}="$id", RUN+="/usr/bin/ir-keytable -a /etc/h96-ir/rc_maps.cfg -s $env{.h96_rc_sysdev}"

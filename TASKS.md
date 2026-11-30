@@ -55,3 +55,31 @@ The prepared release also collects historical builder packages and corresponding
 - Validate automatic media user selection in a fresh image.
 - Test boot-light behaviour after a complete reboot.
 - Test bootloader USB order on hardware.
+
+## MaskROM recovery
+
+- [x] 1. Inspect installed firmware, reboot support, and Recovery button ADC values.
+- [x] 2. Add the board DTSI and a board-specific U-Boot button fix.
+- [x] 3. Compile and check the DTB, control DT, SPL, and U-Boot image.
+- [x] 4. Test software recovery on hardware; confirm `Maskrom` with rkdeveloptool.
+- [x] 5. Test cold-start button recovery on hardware.
+- [x] 6. Document commands, limitations, and recovery artifacts.
+
+## Infrared remotes
+
+- [x] 1. Inspect the receiver, pinmux, and kernel options.
+- [x] 2. Extract vendor tables and add common remote profiles.
+- [x] 3. Add kernel options, keymaps, and automatic loading to every image profile.
+- [x] 4. Validate DTB, scancode conversion, all 17 profiles, and automatic loading.
+- [x] 5. Install support on the test unit and document hardware limits.
+
+Physical button and cold-start tests remain pending. No remote is available.
+
+## First-boot board support
+
+- [x] 1. Audit builder state and existing board services.
+- [x] 2. Add persistent controls for IR, the front panel, and the boot light.
+- [x] 3. Integrate controls and feature flags into every image profile.
+- [x] 4. Update both local builders; preserve five legacy files and replaced payloads.
+- [x] 5. Validate 16 tests, eight overlay cases, runtime controls, and first-boot integration.
+- [ ] 6. Publish changes and updated GitHub instructions.

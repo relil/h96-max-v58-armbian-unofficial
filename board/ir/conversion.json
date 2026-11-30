@@ -1,0 +1,41 @@
+{
+  "default_scancodes": 123,
+  "vendor_duplicate_policy": "first-match",
+  "duplicates": [
+    {
+      "profile": "h96-v58-4040",
+      "scancode": "0x404017",
+      "ignored_key": "KEY_F15",
+      "ignored_keycode": 185,
+      "policy": "first-match"
+    },
+    {
+      "profile": "h96-v58-4040",
+      "scancode": "0x404018",
+      "ignored_key": "KEY_F16",
+      "ignored_keycode": 186,
+      "policy": "first-match"
+    },
+    {
+      "profile": "h96-v58-1dcc",
+      "scancode": "0xcc1d06",
+      "ignored_key": "KEY_5",
+      "ignored_keycode": 6,
+      "policy": "first-match"
+    },
+    {
+      "profile": "h96-v58-1dcc",
+      "scancode": "0xcc1d03",
+      "ignored_key": "KEY_7",
+      "ignored_keycode": 8,
+      "policy": "first-match"
+    },
+    {
+      "profile": "h96-v58-1dcc",
+      "scancode": "0xcc1d07",
+      "ignored_key": "KEY_8",
+      "ignored_keycode": 9,
+      "policy": "first-match"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ After=systemd-udev-trigger.service
 [Service]
 Type=simple
 EnvironmentFile=-/etc/default/h96-front-panel
+ExecCondition=/usr/sbin/h96-hardware enabled panel
 ExecStart=/usr/sbin/h96-front-panel-clock
 Restart=on-failure
 RestartSec=5

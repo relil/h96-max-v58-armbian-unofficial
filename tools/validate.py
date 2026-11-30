@@ -31,7 +31,7 @@ def validate():
     for path in files:
         if path.suffix == '.json':
             json.loads(path.read_text())
-        if path.suffix == '.py' or path.name in ['h96-front-panel-clock', 'h96-boot-led', 'h96-gpu-overclock', 'h96-gpu-mode']:
+        if path.suffix == '.py' or path.name in ['h96-front-panel-clock', 'h96-boot-led', 'h96-gpu-overclock', 'h96-gpu-mode', 'h96-ir', 'h96-hardware']:
             ast.parse(path.read_text(), filename=str(path))
         if path.suffix in ['.sh', '.conf'] or path.name in ['h96-panvk', 'h96-libmali']:
             if path.name != 'linux-rockchip64-edge.config':
@@ -48,6 +48,8 @@ def validate():
         if re.search(rb'192\.168\.[0-9]+\.[0-9]+', data):
             raise RuntimeError('A device address appears in ' + str(path.relative_to(ROOT)))
     subprocess.run([sys.executable, str(ROOT / 'tools/profiles.py'), '--check'], check=True)
+    subprocess.run([sys.executable, str(ROOT / 'tools/ir_keymaps.py'), 'generate', '--check'], check=True,
+                   stdout=subprocess.DEVNULL)
     if shutil.which('shellcheck'):
         fragments = [p for p in shell if p.suffix == '.conf']
         scripts = [p for p in shell if p.suffix != '.conf']
@@ -98,6 +100,7 @@ done
     for path in (rootfs / 'etc/systemd/system').glob('*.service'):
         text = path.read_text()
         text = text.replace('ExecStart=/usr/sbin/', 'ExecStart=' + str(rootfs / 'usr/sbin') + '/')
+        text = text.replace('ExecCondition=/usr/sbin/', 'ExecCondition=' + str(rootfs / 'usr/sbin') + '/')
         (units / path.name).write_text(text)
     if shutil.which('systemd-analyze'):
         subprocess.run(['systemd-analyze', 'verify', *map(str, units.glob('*.service'))], check=True)

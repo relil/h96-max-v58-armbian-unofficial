@@ -12,6 +12,9 @@ Tested hardware: H96 Max V58, RK3588, 8 GiB RAM, Mali-G610.
 | GPU overclock | The existing device runs the optional PVTPLL profile. |
 | Alternative PanVK | The packaged library matches the tested device library. |
 | libmali | The earlier device trial boots and renders Skyrim. |
+| MaskROM | The device enters true MaskROM through Reset and a Linux reboot command. |
+| IR tables | All 17 profiles load; udev restores the selected profile. Physical buttons remain untested. |
+| Feature controls | Runtime controls and staged first-boot integration pass. |
 | Published DTSI layout | The DTB compiles and feature checks pass. |
 | Desktop matrix | Catalog and builder configuration checks cover all generated profiles. |
 

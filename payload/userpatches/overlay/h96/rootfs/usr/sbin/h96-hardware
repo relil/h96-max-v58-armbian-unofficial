@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+OVERLAYS = {'ir': 'h96-disable-ir', 'panel': 'h96-disable-panel', 'backlight': 'h96-disable-backlight'}
+SERVICES = {'panel': 'h96-front-panel.service', 'backlight': 'h96-boot-led.service'}
+
+
+def environment(root):
+    path = root / 'boot/armbianEnv.txt'
+    lines = path.read_text().splitlines() if path.exists() else []
+    indices = [i for i, line in enumerate(lines) if line.startswith('user_overlays=')]
+    if len(indices) > 1:
+        raise ValueError('Duplicate user_overlays settings. Correct armbianEnv.txt first.')
+    index = indices[0] if indices else None
+    value = lines[index].split('=', 1)[1].strip() if index is not None else ''
+    if value.startswith(('"', "'")):
+        if len(value) < 2 or value[-1] != value[0]:
+            raise ValueError('Unclosed user_overlays quote.')
+        value = value[1:-1]
+    return path, lines, index, value.split()
+
+
+def enabled(root, feature):
+    return OVERLAYS[feature] not in environment(root)[3]
+
+
+def configure(root, feature, turn_on):
+    path, lines, index, names = environment(root)
+    if not path.is_file() or path.is_symlink():
+        raise ValueError('A regular /boot/armbianEnv.txt file is required.')
+    overlay = OVERLAYS[feature]
+    if not turn_on and not (root / 'boot/overlay-user' / (overlay + '.dtbo')).is_file():
+        raise ValueError('Missing compiled overlay: ' + overlay)
+    updated = [name for name in names if name != overlay]
+    if not turn_on:
+        updated.append(overlay)
+    if updated == names:
+        return
+    value = 'user_overlays=' + ' '.join(updated)
+    if index is None:
+        lines.append(value)
+    else:
+        lines[index] = value
+    backup = path.with_name(path.name + '.h96-backup-' + str(time.time_ns()))
+    shutil.copy2(path, backup)
+    with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, prefix=path.name + '.h96-new-', delete=False) as out:
+        out.write('\n'.join(lines) + '\n')
+        out.flush()
+        os.fsync(out.fileno())
+        temporary = Path(out.name)
+    shutil.copymode(path, temporary)
+    os.replace(temporary, path)
+
+
+def blank_panel():
+    panel = Path('/sys/class/leds/h96-front-panel')
+    for led in Path('/sys/class/leds').glob('h96-front-panel::*'):
+        (led / 'trigger').write_text('none')
+        (led / 'brightness').write_text('0')
+    if (panel / 'message').exists():
+        (panel / 'message').write_text('    ')
+        (panel / 'brightness').write_text('0')
+
+
+def light_off():
+    led = Path('/sys/class/leds/blue:status')
+    if (led / 'brightness').exists():
+        (led / 'trigger').write_text('none')
+        (led / 'brightness').write_text('0')
+
+
+def apply_runtime(feature, turn_on):
+    if feature == 'ir':
+        device = Path('/sys/bus/platform/devices/ir-receiver')
+        driver = Path('/sys/bus/platform/drivers/gpio_ir_recv')
+        if not turn_on:
+            if (device / 'driver').is_symlink() and (device / 'driver').resolve() == driver:
+                (driver / 'unbind').write_text('ir-receiver')
+        elif device.exists() and not (device / 'driver').exists():
+            if not driver.exists():
+                subprocess.run(['modprobe', 'gpio-ir-recv'], check=True)
+            if not (device / 'driver').exists():
+                (driver / 'bind').write_text('ir-receiver')
+        return
+    if not turn_on:
+        subprocess.run(['systemctl', 'stop', SERVICES[feature]], check=True)
+        (blank_panel if feature == 'panel' else light_off)()
+    elif feature == 'panel' and Path('/sys/class/leds/h96-front-panel/message').exists():
+        subprocess.run(['systemctl', 'start', SERVICES[feature]], check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--root', type=Path, default=Path('/'))
+    sub = parser.add_subparsers(dest='command', required=True)
+    sub.add_parser('status')
+    for command in ['enabled', 'enable', 'disable']:
+        item = sub.add_parser(command)
+        item.add_argument('feature', choices=OVERLAYS)
+    args = parser.parse_args()
+    root = args.root.resolve()
+    if args.command == 'status':
+        for feature in OVERLAYS:
+            print(feature + ': ' + ('enabled' if enabled(root, feature) else 'disabled'))
+        return
+    if args.command == 'enabled':
+        raise SystemExit(0 if enabled(root, args.feature) else 1)
+    if root == Path('/'):
+        if os.geteuid() != 0:
+            raise ValueError('Run enable or disable with sudo.')
+        compatible = Path('/sys/firmware/devicetree/base/compatible').read_bytes().split(b'\0')
+        if b'haochuangyi,h96-max-v58' not in compatible:
+            raise ValueError('This board is not H96 Max V58.')
+    turn_on = args.command == 'enable'
+    configure(root, args.feature, turn_on)
+    if root == Path('/'):
+        apply_runtime(args.feature, turn_on)
+        os.sync()
+        print('Saved. Reboot to apply Device Tree changes.')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(str(error), file=sys.stderr)
+        sys.exit(1)

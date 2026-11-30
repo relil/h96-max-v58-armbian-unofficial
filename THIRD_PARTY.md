@@ -22,5 +22,10 @@ The kbase package includes its source and GPL notices.
 | libmali desktop Mesa | https://github.com/ginkage/mesa-cix |
 | libmali Xwayland | https://github.com/ginkage/xserver |
 
+IR data comes from the original Android DTS and the pinned V58 BSP DTB.
+`board/ir/sources.lock.json` records checksums and the vendor decoder revision.
+Additional remote maps come from the distribution ir-keytable package.
+Those maps retain their upstream Linux licences.
+
 Exact revisions and checksums appear in the lock files.
 `experiments/libmali/desktop-sources.lock.json` records source archives for the upstream Mesa and Xwayland packages.

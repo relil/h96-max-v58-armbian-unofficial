@@ -1,0 +1,116 @@
+{
+  "result": "PASS",
+  "profiles": [
+    {
+      "profile": "h96-v58-4040",
+      "scancodes": 18,
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-ff00",
+      "scancodes": 29,
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-1dcc",
+      "scancodes": 23,
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-fe01",
+      "scancodes": 31,
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-7f80",
+      "scancodes": 11,
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-fd01",
+      "scancodes": 11,
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58",
+      "scancodes": 123,
+      "result": "PASS"
+    },
+    {
+      "profile": "h96-v58-vendor",
+      "scancodes": 130,
+      "result": "PASS"
+    },
+    {
+      "profile": "x96max",
+      "scancodes": 28,
+      "result": "PASS"
+    },
+    {
+      "profile": "tanix_tx3mini",
+      "scancodes": 31,
+      "result": "PASS"
+    },
+    {
+      "profile": "tanix_tx5max",
+      "scancodes": 24,
+      "result": "PASS"
+    },
+    {
+      "profile": "beelink_gs1",
+      "scancodes": 30,
+      "result": "PASS"
+    },
+    {
+      "profile": "beelink_mxiii",
+      "scancodes": 12,
+      "result": "PASS"
+    },
+    {
+      "profile": "mecool_kii_pro",
+      "scancodes": 45,
+      "result": "PASS"
+    },
+    {
+      "profile": "mecool_kiii_pro",
+      "scancodes": 43,
+      "result": "PASS"
+    },
+    {
+      "profile": "minix_neo",
+      "scancodes": 12,
+      "result": "PASS"
+    },
+    {
+      "profile": "khadas",
+      "scancodes": 12,
+      "result": "PASS"
+    }
+  ],
+  "profile_count": 17,
+  "default_scancodes": 123,
+  "udev_default": "PASS",
+  "udev_selected_profile": "PASS",
+  "invalid_selection_preserves_state": "PASS",
+  "buttons_tested": false,
+  "date": "2026-11-30",
+  "board": "H96 Max V58",
+  "kernel": "7.3.6-edge-rockchip64",
+  "ir_keytable": "1.32.0-2ubuntu1",
+  "receiver": "gpio_ir_recv",
+  "pin": "GPIO0_D4",
+  "input": "event2",
+  "rc_device": "rc0",
+  "lirc": "/dev/lirc0",
+  "hdmi_edid_sha256": "ed783b8a4cef42ec6472e151198b09769fb731a60d4deb59d3194ef49e85bc02",
+  "hdmi_edid_unchanged": true,
+  "new_dtb_required": false,
+  "new_kernel_required_for_test_unit": false,
+  "future_kernel_kconfig": "PASS",
+  "dtb_check": "PASS",
+  "converter_tests": 8,
+  "android_vendor_tables_equal": true,
+  "cold_boot_autoload": "NOT_TESTED",
+  "physical_buttons": "NOT_TESTED",
+  "ir_wakeup": "NOT_IMPLEMENTED"
+}

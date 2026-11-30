@@ -72,6 +72,33 @@ The tested board reaches approximately 1200 MHz under load through adaptive PVTP
 SCMI still reports the nominal 1000 MHz operating point.
 Run `sudo h96-gpu-overclock disable` and reboot to disable the profile.
 
+## Board feature options
+
+IR, the front panel, and the boot light are enabled by default.
+Disable any feature during image creation:
+
+```bash
+./compile.sh build h96-v58-debian-trixie-xfce PREFER_DOCKER=yes \
+    H96_IR=no H96_FRONT_PANEL=no H96_BOOT_LIGHT=no
+```
+
+The same options apply to Ubuntu and server profiles.
+Read [feature controls](HARDWARE.md) for runtime commands and re-enabling.
+
+## Updating board support
+
+Stop builds before updating the support files.
+Run from the support repository:
+
+```bash
+git pull --ff-only
+./install.sh ../armbian-build
+```
+
+The installer preserves replaced files under `userpatches/.h96-backup/`.
+Existing build outputs remain available.
+Use a fresh pinned builder if conflicting legacy H96 patches remain.
+
 ## Network proxy
 
 Pass proxy settings through the environment.

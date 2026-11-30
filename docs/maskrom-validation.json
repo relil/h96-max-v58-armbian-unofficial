@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-30",
+  "board": "H96 Max V58",
+  "linux": "7.3.6",
+  "uboot": {
+    "version": "v2026.10",
+    "commit": "5508406582f6f7120dce0c4b3059819a41788db2"
+  },
+  "firmware": {
+    "rk3588_bl31_v1.48.elf": {
+      "bytes": 430880,
+      "sha256": "ff717807d873ce95e5463ac29e0b5f081f8c5956d57f40376a1a3fe0fb93accf"
+    },
+    "rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.20_20250926.bin": {
+      "bytes": 76480,
+      "sha256": "4986b4711fee4a32f716fcf6e3491291f43193ded98caff7cff3e2f081b506e6"
+    }
+  },
+  "adc": {
+    "channel": 1,
+    "pressed_raw": [
+      37,
+      43
+    ],
+    "released_raw": [
+      4087,
+      4095
+    ],
+    "threshold": 64,
+    "consecutive_samples": 3
+  },
+  "artifacts": {
+    "uboot-out/u-boot-rockchip.bin": {
+      "bytes": 9668096,
+      "sha256": "6e1d8725bafc0da3b02b0ff10be8ea3d87ac8a982df2c15bc562f1c6bdbfb1e4"
+    },
+    "uboot-out/u-boot.itb": {
+      "bytes": 1312256,
+      "sha256": "ed1f28f8129c0afed42f4b39ac2356a97b3bea81e8ac71708d7ab38ae816d33c"
+    },
+    "uboot-out/u-boot.dtb": {
+      "bytes": 191376,
+      "sha256": "893aaa0978ef594bbc5bb58ad7301150c8535f8965753f7ed11b284b42cf90ae"
+    },
+    "uboot-out/spl/u-boot-spl.bin": {
+      "bytes": 122713,
+      "sha256": "ebca1b909a251b8987dfa66171dcb5c5df53226ccf49221e0be350e06fe98dc5"
+    },
+    "h96-maskrom.dtbo": {
+      "bytes": 659,
+      "sha256": "c368d60f81fbe2f59533878cf7d8c3a4ca5bbc735f691d670809568f0816db73"
+    }
+  },
+  "tests": {
+    "linux_dtb": "PASS",
+    "uboot_full_build": "PASS",
+    "button_native_simulations": {
+      "result": "PASS",
+      "cases": 14
+    },
+    "software_maskrom": {
+      "result": "PASS",
+      "host_usb_id": "2207:350b",
+      "rkdeveloptool": "DevNo=1 Vid=0x2207,Pid=0x350b,LocationID=206 Maskrom",
+      "runtime_overlay": true
+    },
+    "cold_start_button": {
+      "result": "PASS",
+      "rkdeveloptool": "DevNo=1\tVid=0x2207,Pid=0x350b,LocationID=206\tMaskrom",
+      "stays_after_release": true,
+      "cycles": 1
+    },
+    "normal_boot_after_power_cycle": "PASS",
+    "linux_binding_schema": "PASS",
+    "support_validation": {
+      "result": "PASS",
+      "profiles": 46,
+      "desktop_tier_checks": 114,
+      "server_profiles": 8
+    },
+    "normal_reboot_after_fit_install": "PASS",
+    "persistent_recovery_overlay": {
+      "result": "PASS",
+      "reboot_modes": [
+        "maskrom",
+        "normal"
+      ]
+    },
+    "software_maskrom_persistent": {
+      "result": "PASS",
+      "rkdeveloptool": "DevNo=1\tVid=0x2207,Pid=0x350b,LocationID=206\tMaskrom",
+      "runtime_overlay": false
+    },
+    "normal_cold_boot_after_button_test": "PASS",
+    "final_normal_boot": "PASS",
+    "mode_entry_preserves_emmc_boot_region": {
+      "result": "PASS",
+      "sha256": "430ee37781f0e85ba9045f87b46ee0a3e516cb3957931a0e7b6b224be0dd6c97"
+    }
+  },
+  "bootloader_sectors_written": true,
+  "reset_width_workaround": false,
+  "hardware_install_plan": {
+    "component": "u-boot.itb",
+    "emmc_sector": 16384,
+    "bytes": 1312256,
+    "preserve_existing_spl": true,
+    "preserve_existing_ddr": true,
+    "preserve_partition_table": true
+  },
+  "hardware_install_result": {
+    "result": "PASS",
+    "fit_sha256": "ed1f28f8129c0afed42f4b39ac2356a97b3bea81e8ac71708d7ab38ae816d33c",
+    "emmc_offset": 8388608,
+    "bytes_written": 1312256,
+    "gpt_preserved": true,
+    "early_boot_preserved": true,
+    "tail_preserved": true,
+    "emmc_first_16mib_sha256": "430ee37781f0e85ba9045f87b46ee0a3e516cb3957931a0e7b6b224be0dd6c97"
+  },
+  "rollback": {
+    "original_fit_sha256": "66761d79d04d074e021f55a9a04138cd10de47e703c15b235224f87f65489fd4",
+    "original_fit_bytes": 1308160,
+    "emmc_sector": 16384
+  }
+}

@@ -62,12 +62,35 @@ Use a fresh builder clone. The installer rejects conflicting legacy H96 patches.
 - HDMI audio and all three Rocket NPU cores are enabled.
 - The front panel shows time, network links, USB presence, and MPRIS playback state.
 - The boot light switches off after startup completes.
+- IR uses six vendor tables and offers nine additional remote profiles.
 - GPU overclocking remains optional.
 - Local kernel and board packages remain frozen during system updates.
+- Software reboot and the Recovery button enter MaskROM.
+
+Read [IR remote instructions](docs/ir-remote.md) and [MaskROM instructions](docs/maskrom.md).
 
 Permanent board additions use separate DTSI files.
 The kernel patch adds the DTSI files and includes the local DTSI from the upstream board DTS.
 The builder installs the front panel and boot light services into new images.
+
+## First boot and controls
+
+New images include IR, the front panel, the boot light service, and MaskROM support.
+The front panel shows time and status icons. The boot light switches off after startup.
+
+Disable features and reboot:
+
+```bash
+sudo h96-hardware disable ir
+sudo h96-hardware disable panel
+sudo h96-hardware disable backlight
+sudo reboot
+```
+
+Use `enable` instead of `disable` to restore a feature.
+Run `h96-hardware status` to inspect saved settings.
+Build options are `H96_IR=no`, `H96_FRONT_PANEL=no`, and `H96_BOOT_LIGHT=no`.
+Read [feature controls](docs/HARDWARE.md), [IR profiles](docs/ir-remote.md), and [MaskROM instructions](docs/maskrom.md).
 
 ## Graphics experiments
 

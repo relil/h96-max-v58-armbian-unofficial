@@ -1,0 +1,90 @@
+diff --git a/arch/arm/dts/rk3588-h96-max-v58-u-boot.dtsi b/arch/arm/dts/rk3588-h96-max-v58-u-boot.dtsi
+index a49204c22a3..9810ae50629 100644
+--- a/arch/arm/dts/rk3588-h96-max-v58-u-boot.dtsi
++++ b/arch/arm/dts/rk3588-h96-max-v58-u-boot.dtsi
+@@ -9,3 +9,7 @@
+ 
+ // USB controller, PHY, VBUS regulator and GPIO definitions are inherited
+ // from dts/upstream/src/arm64/rockchip/rk3588-h96-max-v58.dts.
++
++&saradc {
++	vdd-microvolts = <1800000>;
++};
+diff --git a/arch/arm/mach-rockchip/boot_mode.c b/arch/arm/mach-rockchip/boot_mode.c
+index 55e9456668a..5a4c73cebbd 100644
+--- a/arch/arm/mach-rockchip/boot_mode.c
++++ b/arch/arm/mach-rockchip/boot_mode.c
+@@ -11,6 +11,7 @@
+ #include <asm/arch-rockchip/boot_mode.h>
+ #include <dm/device.h>
+ #include <dm/uclass.h>
++#include <linux/delay.h>
+ #include <linux/printk.h>
+ 
+ #if (CONFIG_ROCKCHIP_BOOT_MODE_REG == 0)
+@@ -37,6 +38,41 @@ void set_back_to_bootrom_dnl_flag(void)
+ #define KEY_DOWN_MIN_VAL	0
+ #define KEY_DOWN_MAX_VAL	30
+ 
++#if CONFIG_IS_ENABLED(ADC)
++static int h96_v58_download_key_pressed(void)
++{
++	struct udevice *dev;
++	struct uclass *uc;
++	unsigned int raw;
++	int ret, sample;
++
++	ret = uclass_get(UCLASS_ADC, &uc);
++	if (ret)
++		return false;
++
++	uclass_foreach_dev(dev, uc) {
++		if (!device_is_compatible(dev, "rockchip,rk3588-saradc"))
++			continue;
++
++		for (sample = 0; sample < 3; sample++) {
++			ret = adc_channel_single_shot(dev->name, 1, &raw);
++			if (ret) {
++				pr_err("H96 V58: Recovery ADC read failed: %d\n", ret);
++				return false;
++			}
++			/* Measured pressed: 37..43; released: 4087..4095. */
++			if (raw > 64)
++				return false;
++			udelay(1000);
++		}
++		return true;
++	}
++
++	pr_warn("H96 V58: Recovery ADC not found\n");
++	return false;
++}
++#endif
++
+ __weak int rockchip_dnl_key_pressed(void)
+ {
+ #if CONFIG_IS_ENABLED(ADC)
+@@ -45,6 +81,9 @@ __weak int rockchip_dnl_key_pressed(void)
+ 	struct uclass *uc;
+ 	int ret;
+ 
++	if (of_machine_is_compatible("haochuangyi,h96-max-v58"))
++		return h96_v58_download_key_pressed();
++
+ 	ret = uclass_get(UCLASS_ADC, &uc);
+ 	if (ret)
+ 		return false;
+diff --git a/configs/h96-max-v58-rk3588_defconfig b/configs/h96-max-v58-rk3588_defconfig
+index 100deec4106..9a2b3cc09ba 100644
+--- a/configs/h96-max-v58-rk3588_defconfig
++++ b/configs/h96-max-v58-rk3588_defconfig
+@@ -22,6 +22,9 @@ CONFIG_SPL_MAX_SIZE=0x40000
+ # CONFIG_SPL_RAW_IMAGE_SUPPORT is not set
+ CONFIG_SPL_ATF=y
+ CONFIG_CMD_GPIO=y
++CONFIG_CMD_ADC=y
++CONFIG_ADC=y
++CONFIG_SARADC_ROCKCHIP=y
+ CONFIG_CMD_GPT=y
+ CONFIG_CMD_MMC=y
+ CONFIG_CMD_USB=y

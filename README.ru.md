@@ -63,6 +63,50 @@ python3 ../h96/tools/build-all.py . --tier mid
 
 Конфигурация включает HDMI audio, три ядра NPU Rocket, часы и значки передней панели.
 Подсветка гаснет после загрузки. Загрузчик проверяет USB перед eMMC.
+Переход в MaskROM проверен программно и кнопкой Reset при включении.
+См. [инструкцию MaskROM](docs/maskrom.md).
+ИК-приёмник получает шесть заводских таблиц и девять дополнительных профилей пультов.
+Команды выбора и список пультов: [IR](docs/ir-remote.md).
+
+## Первый запуск и отключение устройств
+
+Новые образы включают IR, цифровой индикатор, управление подсветкой и MaskROM.
+Индикатор показывает время и значки состояния. Подсветка гаснет после загрузки.
+
+Чтобы отключить устройства, выполните нужные команды и перезагрузитесь:
+
+```bash
+sudo h96-hardware disable ir
+sudo h96-hardware disable panel
+sudo h96-hardware disable backlight
+sudo reboot
+```
+
+Для включения замените `disable` на `enable`.
+Команда `h96-hardware status` показывает сохранённые настройки.
+Остальные overlays и параметры загрузки сохраняются.
+Резервные копии находятся в `/boot/armbianEnv.txt.h96-backup-*`.
+
+При сборке доступны параметры `H96_IR=no`, `H96_FRONT_PANEL=no`, `H96_BOOT_LIGHT=no`.
+По умолчанию все три параметра равны `yes`.
+
+Разовое отключение подсветки в загруженной системе:
+
+```bash
+echo 0 | sudo tee /sys/class/leds/blue:status/brightness
+```
+
+Для MaskROM удерживайте Reset при подаче питания до обнаружения устройства по USB.
+Из Armbian:
+
+```bash
+sudo env SYSTEMCTL_SKIP_AUTO_KEXEC=1 SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1 \
+    systemctl reboot --reboot-argument=maskrom
+```
+
+Для выхода отключите и снова подключите питание без Reset.
+
+[Управление устройствами](docs/HARDWARE.md) · [Пульты](docs/ir-remote.md) · [MaskROM](docs/maskrom.md)
 
 ## Проверки и пакеты
 
