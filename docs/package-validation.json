@@ -1,0 +1,72 @@
+{
+  "result": "PASS",
+  "packages": [
+    {
+      "package": "h96-board-support",
+      "architecture": "all",
+      "result": "PASS"
+    },
+    {
+      "package": "h96-libmali-desktop-experimental",
+      "architecture": "all",
+      "result": "PASS"
+    },
+    {
+      "package": "h96-libmali-experimental",
+      "architecture": "all",
+      "result": "PASS"
+    },
+    {
+      "package": "h96-panvk-experimental",
+      "architecture": "arm64",
+      "result": "PASS"
+    },
+    {
+      "package": "libegl-mesa0",
+      "architecture": "arm64",
+      "result": "PASS"
+    },
+    {
+      "package": "libgbm1",
+      "architecture": "arm64",
+      "result": "PASS"
+    },
+    {
+      "package": "libgl1-mesa-dri",
+      "architecture": "arm64",
+      "result": "PASS"
+    },
+    {
+      "package": "libglx-mesa0",
+      "architecture": "arm64",
+      "result": "PASS"
+    },
+    {
+      "package": "libmali-valhall-g610-g29p1",
+      "architecture": "arm64",
+      "result": "PASS"
+    },
+    {
+      "package": "mali-valhall-g610-dkms",
+      "architecture": "all",
+      "result": "PASS"
+    },
+    {
+      "package": "mesa-libgallium",
+      "architecture": "arm64",
+      "result": "PASS"
+    },
+    {
+      "package": "mesa-vulkan-drivers",
+      "architecture": "arm64",
+      "result": "PASS"
+    },
+    {
+      "package": "xwayland",
+      "architecture": "arm64",
+      "result": "PASS"
+    }
+  ],
+  "panvk_matches_tested_driver": true,
+  "installed_on_device": false
+}

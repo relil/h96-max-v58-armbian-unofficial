@@ -1,0 +1,774 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "option": "CONFIG_ARCH_ROCKCHIP",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SMP",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_NR_CPUS",
+      "expected": "8",
+      "actual": "8",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_NUMA",
+      "expected": "n",
+      "actual": "n",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_CPU_FREQ",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_CPUFREQ_DT",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_ROCKCHIP_IOMMU",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_NVMEM_ROCKCHIP_OTP",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_THERMAL",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_ROCKCHIP_THERMAL",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SCSI",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BLK_DEV_SD",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USB",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USB_XHCI_HCD",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USB_XHCI_PLATFORM",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USB_DWC3",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USB_DWC3_GENERIC_PLAT",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USB_DWC3_DUAL_ROLE",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USB_STORAGE",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USB_UAS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_PHY_ROCKCHIP_INNO_USB2",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_PHY_ROCKCHIP_USBDP",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_MMC",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_MMC_SDHCI",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_MMC_SDHCI_OF_DWCMSHC",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_EXT4_FS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BLK_DEV_INITRD",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_RD_GZIP",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DRM_ROCKCHIP",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_ROCKCHIP_VOP2",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_ROCKCHIP_DW_HDMI_QP",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DRM_PANTHOR",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_PHY_ROCKCHIP_SAMSUNG_HDPTX",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SND_SOC_ROCKCHIP_I2S_TDM",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SND_SOC_HDMI_CODEC",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SND_SOC_SPDIF",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SND_SOC_ROCKCHIP_SPDIF",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DMABUF_DEBUG",
+      "expected": "n",
+      "actual": "n",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_MEDIA_SUPPORT",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VIDEO_DEV",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_MEDIA_CONTROLLER",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_V4L_MEM2MEM_DRIVERS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VIDEO_HANTRO",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VIDEO_HANTRO_ROCKCHIP",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VIDEO_ROCKCHIP_VDEC",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VIDEO_ROCKCHIP_RGA",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VIDEO_ROCKCHIP_JPEGD",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DRM_ACCEL",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DRM_ACCEL_ROCKET",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_STMMAC_ETH",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DWMAC_ROCKCHIP",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BRCMFMAC",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BRCMFMAC_PCIE",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT_HCIUART",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT_HCIUART_BCM",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_RFKILL",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VIRTUALIZATION",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_KVM",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VHOST_NET",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VHOST_VSOCK",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_TUN",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_CGROUPS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_MEMCG",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_CGROUP_PIDS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_CGROUP_BPF",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_NAMESPACES",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USER_NS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_NET_NS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_VETH",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BRIDGE",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BRIDGE_NETFILTER",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_NF_CONNTRACK",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_NF_TABLES",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_OVERLAY_FS",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SECCOMP",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SECCOMP_FILTER",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BPF_SYSCALL",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BPF_JIT",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DEBUG_INFO_BTF",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DEBUG_INFO_BTF_MODULES",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BPF_UNPRIV_DEFAULT_OFF",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_PCI",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_PCIEPORTBUS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_PCIE_ROCKCHIP_DW_HOST",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_PHY_ROCKCHIP_NANENG_COMBO_PHY",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_REGULATOR_FIXED_VOLTAGE",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_PINCTRL_ROCKCHIP",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_GPIOLIB",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_I2C_RK3X",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_RTC_DRV_HYM8563",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_CFG80211",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_CFG80211_REQUIRE_SIGNED_REGDB",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_CFG80211_USE_KERNEL_REGDB_KEYS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_WLAN_VENDOR_BROADCOM",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BRCMFMAC",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BRCMUTIL",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BRCMFMAC_PCIE",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BRCMFMAC_PROTO_MSGBUF",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_FW_LOADER",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_RFKILL",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT_BREDR",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT_LE",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT_HCIUART",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT_HCIUART_BCM",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT_HCIUART_SERDEV",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_BT_BCM",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SERIAL_DEV_BUS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SERIAL_DEV_CTRL_TTYPORT",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_SERIAL_8250_DW",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DRM_ACCEL",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_DRM_ACCEL_ROCKET",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_REGULATOR_FAN53555",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_I2C_RK3X",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_ROCKCHIP_IOMMU",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_ROCKCHIP_PM_DOMAINS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_ARM_SCMI_PROTOCOL",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_ARM_SCMI_TRANSPORT_SMC",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_COMMON_CLK_SCMI",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_PM_GENERIC_DOMAINS",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_RESET_CONTROLLER",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_TM16XX",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_TM16XX_I2C",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_I2C_GPIO",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_LEDS_TRIGGER_NETDEV",
+      "expected": "m",
+      "actual": "m",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_USB_LEDS_TRIGGER_USBPORT",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "option": "CONFIG_OF_OVERLAY",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    }
+  ],
+  "images_built": 0
+}

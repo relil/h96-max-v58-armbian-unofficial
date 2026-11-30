@@ -7,8 +7,26 @@
 - [x] 5. Generate every available Ubuntu and Debian desktop profile, plus server profiles.
 - [x] 6. Prepare Debian packages for the alternative PanVK and libmali experiments.
 - [x] 7. Prepare release collection, checksums, manifests, and GitHub workflows.
-- [ ] 8. Validate installation, profiles, patches, package builds, and secret exclusions.
-- [ ] 9. Finish publication instructions and record remaining hardware checks.
+- [x] 8. Validate installation, profiles, patches, package builds, and secret exclusions.
+- [x] 9. Finish publication instructions and record remaining hardware checks.
 
 Image builds remain deferred at the user's request.
 GitHub publication remains deferred until the repository is ready.
+
+## Completed preparation
+
+Date: 2026-11-30.
+Repository: relil/h96-max-v58-armbian-unofficial.
+Validation covers 46 profiles, 114 desktop tiers, and 128 kernel options.
+The package directory contains 13 graphics and runtime packages.
+The prepared release also collects historical builder packages and corresponding sources.
+
+## Deferred work
+
+- Build desktop and server images.
+- Boot each new image and validate its desktop session.
+- Build and boot the new libmali kernel package family.
+- Validate automatic media user selection in a fresh image.
+- Test boot-light behaviour after a complete reboot.
+- Test bootloader USB order on hardware.
+- Push the repository and review the draft release.

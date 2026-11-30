@@ -14,3 +14,4 @@ jobs:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y python3-yaml shellcheck device-tree-compiler
       - run: python3 tools/validate.py
+      - run: python3 -m unittest discover -s tests -v

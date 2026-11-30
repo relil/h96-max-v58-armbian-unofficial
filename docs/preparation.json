@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "repository": "relil/h96-max-v58-armbian-unofficial",
+  "profiles": 46,
+  "desktop_profiles": 38,
+  "server_profiles": 8,
+  "desktop_tier_checks": 114,
+  "kernel_option_checks": 128,
+  "graphics_and_runtime_debs": 13,
+  "image_builds": 0,
+  "release_candidate": "dist/releases/v0.1.0-preparation",
+  "published": false
+}
