@@ -71,8 +71,9 @@ python3 ../h96/tools/build-all.py . --tier mid
 Профили прошли проверку конфигурации. Проверка профилей не подтверждает установку пакетов или работу оболочки.
 Forky использует Debian testing. Xmonad имеет статус unsupported в каталоге Armbian.
 
-Публикация пакетов в [Releases](https://github.com/relil/h96-max-v58-armbian-unofficial/releases) пока отложена.
-Исторические пакеты ядра не содержат последних изменений HDMI audio и передней панели.
+Пакеты PanVK, libmali, Mesa и Xwayland доступны в [релизе экспериментов](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/experiments-v0.1.0).
+Релиз содержит 12 DEB-пакетов, исходники и контрольные суммы.
+Релиз не содержит пакетов ядра или образов.
 Экспериментальные пакеты libmali требуют отдельного совместимого ядра.
 
 ## Лицензии

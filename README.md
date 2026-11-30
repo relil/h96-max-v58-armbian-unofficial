@@ -77,6 +77,10 @@ Read [graphics instructions](docs/GRAPHICS.md) before selecting the libmali kern
 
 ## Releases
 
+Download [experimental graphics packages](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/experiments-v0.1.0).
+The prerelease contains 12 DEB packages, corresponding sources, and checksums.
+The prerelease excludes kernel packages and images.
+
 Publish packages, source archives, checksums, and compressed images as GitHub Release assets.
 Keep binaries outside Git history.
 Read [release instructions](docs/RELEASES.md).

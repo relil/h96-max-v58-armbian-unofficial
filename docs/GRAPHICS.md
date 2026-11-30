@@ -4,6 +4,9 @@ Normal images use the distribution's Panthor and Mesa packages.
 Graphics experiments remain separate release assets.
 Install FEX and Wine separately for Windows games.
 
+Download packages from [experiments-v0.1.0](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/experiments-v0.1.0).
+Select the packages for one experiment. Do not install the complete release together.
+
 ## Alternative PanVK
 
 The source combines Mesa 26.3.0-devel, RC3-lowmem feature patches, and 20 Hi5808 fixes.

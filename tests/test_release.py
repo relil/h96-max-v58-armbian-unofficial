@@ -35,6 +35,7 @@ class ReleaseChecks(unittest.TestCase):
             bundle = fixture / 'dist/releases/test'
             manifest = release.verify(bundle)
             item = next(x for x in manifest['split_files'] if x['file'] == 'payload.rc.bin')
+            self.assertEqual(item['original_file'], source.name)
             restored = b''.join((bundle / 'assets' / name).read_bytes() for name in item['parts'])
             self.assertEqual(original, restored)
             part = bundle / 'assets' / item['parts'][0]

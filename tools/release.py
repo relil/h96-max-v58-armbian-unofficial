@@ -122,7 +122,10 @@ def prepare(a):
                     entries.append({'file': part.name, 'category': category, 'bytes': written, 'sha256': sha(part)})
                     parts.append(part.name)
                     index += 1
-            originals.append({'file': name, 'sha256': checksum, 'parts': parts})
+            original = {'file': name, 'sha256': checksum, 'parts': parts}
+            if name != source.name:
+                original['original_file'] = source.name
+            originals.append(original)
         else:
             dest = assets / name
             shutil.copy2(source, dest)
