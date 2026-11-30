@@ -40,35 +40,12 @@ Run these commands from `armbian-build`.
 The default desktop tier is `mid`. Select `minimal`, `mid`, or `full` to change the applications.
 The `server` and `minimal` profiles contain no desktop.
 
-Build all 46 profiles sequentially:
-
-```bash
-python3 ../h96/tools/build-all.py . --dry-run
-python3 ../h96/tools/build-all.py . --tier mid
-```
-
-The first command lists commands. The second command builds images and stops at the first error.
-Add `--distribution ubuntu` or `--distribution debian` to select one distribution.
 Use `../h96/build.sh . PROFILE` to check installed support files and record build parameters.
 
 Read [all profiles](docs/PROFILES.md), [build instructions](docs/BUILD.md), and [validation status](docs/STATUS.md).
 Images appear in `output/images/` within the builder.
 Kernel and bootloader packages appear in `output/debs/` within the builder.
 Use a fresh builder clone. The installer rejects conflicting legacy H96 patches.
-
-Build Ubuntu 26.04 and Debian Forky with every available desktop, plus server and minimal images:
-
-```bash
-../h96/build-desktops.sh . --dry-run
-../h96/build-desktops.sh .
-```
-
-The script installs current support files, checks all 22 profiles, and continues after build failures.
-Forky uses Debian testing.
-Read logs and results in `output/h96-batch/`. Build records appear in `output/h96-build-records/`.
-Each batch stores images in a separate directory under `output/images/h96-max-v58/`.
-Pass proxies through the environment or export variables in the local `h96/.env.proxy` file.
-Git excludes this file.
 
 ## Board support
 

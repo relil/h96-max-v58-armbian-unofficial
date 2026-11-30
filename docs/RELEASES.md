@@ -34,8 +34,8 @@ python3 tools/release.py verify dist/releases/v0.1.0
 Export the libmali kernel from its `7.3__rockchip64-libmali__arm64` source directory when distributing that variant.
 Source archives include tracked changes, additional source files, and the kernel configuration.
 The release also includes a snapshot of this support repository.
-Image collection includes batch directories under `output/images/h96-max-v58/`.
-Check batch results before selecting images for publication.
+Image collection includes subdirectories under `output/images/`.
+Check each image before publication.
 
 The manifest records versions, package fields, checksums, source references, and artifact categories.
 The tool splits files larger than 1900 MiB into numbered parts.
@@ -71,12 +71,4 @@ Existing images remain excluded unless `--images` is requested.
 ## GitHub Actions
 
 `Check support files` runs static checks on pushes and pull requests.
-`Build selected profiles` runs only through manual dispatch.
-Register a Linux runner with the `h96-builder` label and Docker access.
-The runner needs Git, Python, python3-yaml, GitHub CLI, and enough storage for the selected images.
-Each matrix job creates a separate builder directory.
-The workflow retains its build directories for inspection.
-
-`Prepare draft release` imports artifacts from the selected completed build run.
-The workflow checks out that build's support revision.
-The workflow creates a draft and leaves publication to the maintainer.
+Build images locally. Prepare and upload releases with the commands above.

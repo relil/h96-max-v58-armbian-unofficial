@@ -87,18 +87,6 @@ Physical button and cold-start tests remain pending. No remote is available.
 First-boot support is public in commit `a335b181d8ea6c21bb4cf3072110c3be536a9634`.
 [GitHub Actions passes](https://github.com/relil/h96-max-v58-armbian-unofficial/actions/runs/46484294481).
 
-## Current image batch
-
-- [x] 1. Add Ubuntu 26.04 and Debian Forky desktops, server images, and minimal images.
-- [x] 2. Preserve local proxy settings outside Git.
-- [x] 3. Install current support files and check all 22 profiles before building.
-- [x] 4. Record failures and continue with the next profile.
-- [x] 5. Separate batch images and retain release records.
-- [x] 6. Validate the script and update build instructions.
-
-Both installed builders pass the 22-profile batch check.
-Batch and release tests pass. No image builds start during validation.
-
 ## User overlays
 
 - [x] 1. Archive the former DTSI sources and DTB patches.
@@ -107,6 +95,15 @@ Batch and release tests pass. No image builds start during validation.
 - [x] 4. Validate overlays against base DTBs and staged images.
 - [x] 5. Update both builders, packages, and GitHub instructions.
 
-Validation passes: 32 tests, 15 overlay cases, and staged installation of support package 1.1.0.
-Both builders contain 84 support files and pass all 22 batch profile checks.
+Validation passes: 29 published tests, 15 overlay cases, and staged installation of support package 1.1.0.
+Both builders contain 84 support files and pass profile checks.
 The test unit remains unchanged. A new image boot remains untested.
+
+## Local image builds
+
+- [x] 1. Preserve local automation outside Git.
+- [x] 2. Remove image build workflows and their release workflow from the published tree.
+- [x] 3. Remove bulk build instructions.
+- [x] 4. Disable the GitHub workflows and publish the changes.
+
+GitHub retains support validation. Image builds run locally.

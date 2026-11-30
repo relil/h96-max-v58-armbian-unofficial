@@ -38,33 +38,9 @@ cd armbian-build
 ./compile.sh build h96-v58-ubuntu-resolute-gnome DESKTOP_TIER=full PREFER_DOCKER=yes
 ```
 
-Сначала выведите команды для всех профилей. Затем запустите последовательную сборку:
-
-```bash
-python3 ../h96/tools/build-all.py . --dry-run
-python3 ../h96/tools/build-all.py . --tier mid
-```
-
-Сборка останавливается при первой ошибке.
-Добавьте `--distribution ubuntu` или `--distribution debian` для выбора одного дистрибутива.
 Обёртка `../h96/build.sh . ПРОФИЛЬ` дополнительно проверяет файлы и сохраняет параметры сборки.
 
 Образы находятся в `output/images/`. Пакеты DEB находятся в `output/debs/`.
-
-Для Ubuntu 26.04 и Debian Forky запустите отдельный скрипт:
-
-```bash
-../h96/build-desktops.sh . --dry-run
-../h96/build-desktops.sh .
-```
-
-Скрипт собирает 22 образа: все доступные оболочки, `server` и `minimal` для обоих дистрибутивов.
-Скрипт обновляет файлы поддержки перед сборкой и продолжает работу после ошибки.
-Debian Forky использует testing.
-Логи и результаты находятся в `output/h96-batch/`. Параметры сборки находятся в `output/h96-build-records/`.
-Образы каждой серии находятся в отдельной папке внутри `output/images/h96-max-v58/`.
-Задайте прокси через окружение или локальный файл `h96/.env.proxy` с командами `export`.
-Git исключает этот файл.
 
 ## Профили и возможности
 

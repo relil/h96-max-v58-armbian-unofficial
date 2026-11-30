@@ -90,7 +90,7 @@
   "board": "H96 Max V58",
   "full_image_boot": "NOT_TESTED",
   "device_modified": false,
-  "unit_tests": 32,
+  "unit_tests": 29,
   "unit_tests_result": "PASS",
   "staged_image_defaults": "PASS",
   "staged_image_disabled_flags": "PASS",
