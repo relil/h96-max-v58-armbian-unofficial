@@ -95,11 +95,11 @@ def prepare(a):
     def add(source, category):
         source = source.resolve()
         checksum = sha(source)
-        name = source.name
+        name = source.name.replace('~', '.')
         if name in seen:
             if seen[name] == checksum:
                 return
-            name = source.stem + '.' + checksum[:12] + source.suffix
+            name = pathlib.Path(name).stem + '.' + checksum[:12] + source.suffix
         seen[name] = checksum
         if source.stat().st_size > LIMIT:
             parts = []
@@ -127,6 +127,8 @@ def prepare(a):
             dest = assets / name
             shutil.copy2(source, dest)
             item = {'file': name, 'category': category, 'bytes': dest.stat().st_size, 'sha256': checksum}
+            if name != source.name:
+                item['original_file'] = source.name
             if name.endswith('.deb'):
                 fields = subprocess.check_output(['dpkg-deb', '-f', str(dest), 'Package', 'Version', 'Architecture'], text=True)
                 item['control'] = dict(line.split(': ', 1) for line in fields.strip().splitlines())

@@ -24,7 +24,7 @@ class ReleaseChecks(unittest.TestCase):
         subprocess.run(['git', '-C', str(fixture), 'add', '.'], check=True)
         subprocess.run(['git', '-C', str(fixture), '-c', 'user.name=Test', '-c', 'user.email=noreply@localhost',
                         'commit', '-qm', 'Add fixture'], check=True)
-        source = fixture / 'dist/sources/payload.bin'
+        source = fixture / 'dist/sources/payload~rc.bin'
         source.parent.mkdir(parents=True)
         original = bytes(range(256)) * 2
         source.write_bytes(original)
@@ -34,7 +34,7 @@ class ReleaseChecks(unittest.TestCase):
             release.prepare(argparse.Namespace(label='test', output=None, builder=None, historical=False, images=False, file=[]))
             bundle = fixture / 'dist/releases/test'
             manifest = release.verify(bundle)
-            item = next(x for x in manifest['split_files'] if x['file'] == source.name)
+            item = next(x for x in manifest['split_files'] if x['file'] == 'payload.rc.bin')
             restored = b''.join((bundle / 'assets' / name).read_bytes() for name in item['parts'])
             self.assertEqual(original, restored)
             part = bundle / 'assets' / item['parts'][0]

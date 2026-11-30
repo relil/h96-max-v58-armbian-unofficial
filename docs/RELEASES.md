@@ -15,6 +15,8 @@ python3 tools/release.py draft dist/releases/experiments-v0.1.0
 This selection includes PanVK, libmali, the desktop experiment, corresponding sources, and provenance.
 The selection excludes board services, kernels, bootloaders, firmware, and images.
 The tool checks package and source checksums against metadata and lock files.
+Release filenames replace `~` with `.` because GitHub changes that character during upload.
+Package versions remain unchanged. The manifest records original filenames.
 Mark the reviewed draft as a prerelease before publication.
 
 ## Collect a new build

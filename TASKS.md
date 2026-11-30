@@ -30,7 +30,7 @@ The user authorizes a graphics experiment release. Image and kernel releases rem
 ## Graphics experiment release
 
 - [x] 1. Select and verify graphics packages and corresponding sources.
-- [ ] 2. Prepare and verify the release manifest and checksums.
+- [x] 2. Prepare and verify the release manifest and checksums.
 - [ ] 3. Upload the prerelease and verify GitHub assets.
 
 ## Completed preparation
