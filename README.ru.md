@@ -1,6 +1,6 @@
 # Armbian для H96 Max V58
 
-[English](README.md) · [Проверки GitHub Actions](https://github.com/relil/h96-max-v58-armbian-unofficial/actions/workflows/check.yml)
+[English](README.md) · [Прошивка бокса](docs/FLASHING.ru.md) · [Проверки GitHub Actions](https://github.com/relil/h96-max-v58-armbian-unofficial/actions/workflows/check.yml)
 
 Репозиторий добавляет поддержку платы в отдельный клон Armbian Builder.
 

@@ -5,7 +5,7 @@
 Build Armbian for H96 Max V58 with RK3588 and Mali-G610.
 Clone Armbian Builder, then install this repository into the builder.
 
-[Русская инструкция](README.ru.md) · [Profiles](docs/PROFILES.md) · [Releases](https://github.com/relil/h96-max-v58-armbian-unofficial/releases)
+[Русская инструкция](README.ru.md) · [Flashing guide](docs/FLASHING.md) · [Profiles](docs/PROFILES.md) · [Releases](https://github.com/relil/h96-max-v58-armbian-unofficial/releases)
 
 The configuration targets Linux 7.3.6 and U-Boot v2026.10.
 The repository contains 46 profiles: 38 desktop profiles and eight server profiles.
