@@ -26,15 +26,91 @@ cd armbian-build
 ./compile.sh build h96-v58-ubuntu-resolute-gnome PREFER_DOCKER=yes
 ```
 
-Other examples:
+### Available build variants
+
+Expand a release and run the command for the required profile from `armbian-build`.
+
+All 46 profiles include a command below.
+
+<details>
+<summary>Ubuntu 24.04 LTS Noble — 12 profiles</summary>
 
 ```bash
-./compile.sh build h96-v58-debian-trixie-xfce PREFER_DOCKER=yes
-./compile.sh build h96-v58-debian-trixie-kde-plasma PREFER_DOCKER=yes
-./compile.sh build h96-v58-ubuntu-resolute-server PREFER_DOCKER=yes
-./compile.sh build h96-v58-debian-trixie-minimal PREFER_DOCKER=yes
-./compile.sh build h96-v58-debian-forky-hyprland DESKTOP_TIER=full PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-budgie PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-cinnamon PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-enlightenment PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-gnome PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-i3-wm PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-lxqt PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-mate PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-xmonad PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-minimal PREFER_DOCKER=yes
 ```
+
+</details>
+
+<details>
+<summary>Ubuntu 26.04 LTS Resolute — 10 profiles</summary>
+
+```bash
+./compile.sh build h96-v58-ubuntu-resolute-cinnamon PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-enlightenment PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-gnome PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-i3-wm PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-mate PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-xmonad PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-minimal PREFER_DOCKER=yes
+```
+
+</details>
+
+<details>
+<summary>Debian 13 Trixie — 12 profiles</summary>
+
+```bash
+./compile.sh build h96-v58-debian-trixie-budgie PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-cinnamon PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-enlightenment PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-gnome PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-i3-wm PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-lxqt PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-mate PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-xmonad PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-minimal PREFER_DOCKER=yes
+```
+
+</details>
+
+<details>
+<summary>Debian Forky (testing) — 12 profiles</summary>
+
+```bash
+./compile.sh build h96-v58-debian-forky-cinnamon PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-enlightenment PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-gnome PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-hyprland PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-i3-wm PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-lxqt PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-mate PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-xmonad PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-minimal PREFER_DOCKER=yes
+```
+
+</details>
+
+Read [profile status](docs/PROFILES.md) before selecting a desktop. Xmonad has upstream status `unsupported`.
 
 Run these commands from `armbian-build`.
 The default desktop tier is `mid`. Select `minimal`, `mid`, or `full` to change the applications.

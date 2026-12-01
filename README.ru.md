@@ -22,14 +22,91 @@ cd armbian-build
 ./compile.sh build h96-v58-ubuntu-resolute-gnome PREFER_DOCKER=yes
 ```
 
-Остальные команды выполняйте из `armbian-build`:
+### Все варианты сборки
+
+Раскройте нужный выпуск и выполните команду выбранного профиля из `armbian-build`.
+
+Ниже приведены команды для всех 46 профилей.
+
+<details>
+<summary>Ubuntu 24.04 LTS Noble — 12 профилей</summary>
 
 ```bash
-./compile.sh build h96-v58-debian-trixie-xfce PREFER_DOCKER=yes
-./compile.sh build h96-v58-debian-trixie-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-budgie PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-cinnamon PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-enlightenment PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-gnome PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-i3-wm PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-lxqt PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-mate PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-xmonad PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-noble-minimal PREFER_DOCKER=yes
+```
+
+</details>
+
+<details>
+<summary>Ubuntu 26.04 LTS Resolute — 10 профилей</summary>
+
+```bash
+./compile.sh build h96-v58-ubuntu-resolute-cinnamon PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-enlightenment PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-gnome PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-i3-wm PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-mate PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-xmonad PREFER_DOCKER=yes
 ./compile.sh build h96-v58-ubuntu-resolute-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-ubuntu-resolute-minimal PREFER_DOCKER=yes
+```
+
+</details>
+
+<details>
+<summary>Debian 13 Trixie — 12 профилей</summary>
+
+```bash
+./compile.sh build h96-v58-debian-trixie-budgie PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-cinnamon PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-enlightenment PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-gnome PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-i3-wm PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-lxqt PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-mate PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-xmonad PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-trixie-server PREFER_DOCKER=yes
 ./compile.sh build h96-v58-debian-trixie-minimal PREFER_DOCKER=yes
 ```
+
+</details>
+
+<details>
+<summary>Debian Forky (testing) — 12 профилей</summary>
+
+```bash
+./compile.sh build h96-v58-debian-forky-cinnamon PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-enlightenment PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-gnome PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-hyprland PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-i3-wm PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-kde-plasma PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-lxqt PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-mate PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-xfce PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-xmonad PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-server PREFER_DOCKER=yes
+./compile.sh build h96-v58-debian-forky-minimal PREFER_DOCKER=yes
+```
+
+</details>
+
+Статус каждого профиля указан в [списке профилей](docs/PROFILES.md). Xmonad имеет статус `unsupported` в Armbian.
 
 Профили `server` и `minimal` создают образы без оболочки.
 Для оболочек доступны наборы приложений `minimal`, `mid`, `full`. По умолчанию используется `mid`.
