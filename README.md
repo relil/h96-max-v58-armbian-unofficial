@@ -103,8 +103,10 @@ Read [release instructions](docs/RELEASES.md).
 ## Status
 
 The individual features run on H96 Max V58.
-The consolidated publication configuration has no complete image boot test yet.
-Image builds remain deferred. Desktop profile validation does not confirm package installation or desktop sessions.
+All ten Ubuntu 26.04 profiles and Debian Forky minimal complete image builds.
+Fresh image boot tests remain pending.
+Debian Forky standard and desktop builds require the included `iotop-c` compatibility files.
+Desktop profile validation does not confirm desktop sessions.
 Read [the task list](TASKS.md) and [third-party notices](THIRD_PARTY.md).
 
 ## Licence

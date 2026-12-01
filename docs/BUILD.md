@@ -38,6 +38,8 @@ Run commands from the support repository:
 The desktop tier selects applications. The server minimal profile selects a smaller image without a desktop.
 Xmonad retains the catalog's unsupported status.
 Forky uses Debian testing.
+Forky standard and desktop profiles select `iotop-c` instead of `iotop`.
+The minimal profile omits this optional tool.
 The excluded catalog records unavailable combinations.
 
 ## Kernel and bootloader

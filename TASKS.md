@@ -10,7 +10,7 @@
 - [x] 8. Validate installation, profiles, patches, package builds, and secret exclusions.
 - [x] 9. Finish publication instructions and record remaining hardware checks.
 
-Image builds remain deferred at the user's request.
+Ten Ubuntu 26.04 images and Debian Forky minimal complete image builds.
 GitHub publication follows the checklist below.
 
 ## GitHub publication
@@ -107,3 +107,14 @@ The test unit remains unchanged. A new image boot remains untested.
 - [x] 4. Disable the GitHub workflows and publish the changes.
 
 GitHub retains support validation. Image builds run locally.
+
+## Forky package compatibility
+
+- [x] 1. Confirm eleven failures share the unavailable `iotop` package.
+- [x] 2. Select `iotop-c` for standard and desktop profiles.
+- [x] 3. Validate eight aggregation cases and all 98 standard rootfs packages with ARM64 APT.
+- [x] 4. Update both builders and publish the compatibility files.
+- [x] 5. Restart the eleven failed profiles locally.
+
+The original run retains all ten Ubuntu images and the Debian Forky minimal image.
+Fresh image boot tests remain pending.
