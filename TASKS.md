@@ -114,7 +114,8 @@ GitHub retains support validation. Image builds run locally.
 - [x] 2. Select `iotop-c` for standard and desktop profiles.
 - [x] 3. Validate eight aggregation cases and all 98 standard rootfs packages with ARM64 APT.
 - [x] 4. Update both builders and publish the compatibility files.
-- [x] 5. Restart the eleven failed profiles locally.
+- [x] 5. Stop the retry at the user's request.
 
 The original run retains all ten Ubuntu images and the Debian Forky minimal image.
+Image builds remain stopped at the user's request.
 Fresh image boot tests remain pending.
