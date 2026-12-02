@@ -168,6 +168,10 @@ Read [graphics instructions](docs/GRAPHICS.md) before selecting the libmali kern
 
 ## Releases
 
+Download [Ubuntu and Debian images](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/v2026.12.02), MiniLoader, and matching kernel and U-Boot packages.
+The release contains 21 images: ten Ubuntu 26.04 and eleven Debian Forky images.
+Debian Forky Cinnamon is unavailable because its build fails.
+
 Download [experimental graphics packages](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/experiments-v0.1.0).
 The prerelease contains 12 DEB packages, corresponding sources, and checksums.
 The prerelease excludes kernel packages and images.
@@ -179,7 +183,7 @@ Read [release instructions](docs/RELEASES.md).
 ## Status
 
 The individual features run on H96 Max V58.
-All ten Ubuntu 26.04 profiles and Debian Forky minimal complete image builds.
+All ten Ubuntu 26.04 profiles and eleven Debian Forky profiles complete image builds.
 Fresh image boot tests remain pending.
 Debian Forky standard and desktop builds require the included `iotop-c` compatibility files.
 Desktop profile validation does not confirm desktop sessions.

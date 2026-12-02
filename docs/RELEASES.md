@@ -4,6 +4,20 @@ Commit support changes before preparing a release.
 Keep DEB packages and images outside Git history.
 The release tools preserve upstream packages and their licences.
 
+## Image release v2026.12.02
+
+[Download the image release](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/v2026.12.02).
+The release contains ten Ubuntu 26.04 images and eleven Debian Forky images.
+Debian Forky Cinnamon is absent because its build fails.
+Each profile appears once. The newest successful build replaces older copies of the same profile.
+SHA256 checks and XZ integrity checks cover the selected images.
+
+The release includes MiniLoader, Linux 7.3.6 packages, U-Boot v2026.10, and corresponding source archives.
+Kernel packages include the image, DTB, kernel headers, and userspace headers.
+Desktop DEB packages and graphics experiments remain outside this release.
+The manifest records selected builds, excluded duplicates, and file checksums.
+Fresh image boot tests remain pending. The release carries the prerelease flag.
+
 ## Graphics experiments only
 
 ```bash

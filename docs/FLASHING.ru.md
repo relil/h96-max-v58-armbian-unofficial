@@ -55,6 +55,8 @@ sudo env SYSTEMCTL_SKIP_AUTO_KEXEC=1 SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1 \
 
 Сверьте расположение контактов с вашей ревизией платы перед замыканием.
 
+Скачайте [MiniLoaderAll.bin](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/download/v2026.12.02/MiniLoaderAll.bin) из релиза с образами.
+
 ## Ubuntu
 
 <details>

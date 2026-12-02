@@ -55,6 +55,8 @@ These photos show the contacts for hardware Maskrom entry and recovery:
 
 Check the contact positions against your board revision before shorting them.
 
+Download [MiniLoaderAll.bin](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/download/v2026.12.02/MiniLoaderAll.bin) from the image release.
+
 ## Ubuntu
 
 <details>

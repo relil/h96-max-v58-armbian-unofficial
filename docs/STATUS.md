@@ -18,9 +18,10 @@ Tested hardware: H96 Max V58, RK3588, 8 GiB RAM, Mali-G610.
 | User DTBO layout | Four overlays compile and pass checks against three base DTBs. |
 | Desktop matrix | Catalog and builder configuration checks cover all generated profiles. |
 
-All ten Ubuntu 26.04 profiles and Debian Forky minimal complete image builds.
+All ten Ubuntu 26.04 profiles and eleven Debian Forky profiles complete image builds.
 The other eleven Forky profiles stop on the unavailable `iotop` package in the initial run.
 The compatibility files select `iotop-c`. ARM64 APT resolves all 98 standard rootfs packages with this replacement.
+The second Forky run completes eleven images. Cinnamon exits with code 43 and produces no image.
 Fresh image boot tests remain pending.
 The automatic media user selection awaits validation in a fresh image.
 The new libmali package family awaits a complete kernel build and boot test.
@@ -29,4 +30,4 @@ The bootloader USB order awaits a dedicated USB boot test.
 
 Machine-readable reports accompany this document.
 Read [overlay validation](dtbo-validation.json) for the current layout.
-Completion of the remaining Forky images awaits validation.
+Debian Forky Cinnamon still requires a successful image build.
