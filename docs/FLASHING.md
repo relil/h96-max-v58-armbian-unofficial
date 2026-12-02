@@ -4,29 +4,17 @@
 
 ## Enter flashing mode (Loader)
 
-### From stock Android
-
-Steps from the 4PDA post:
+### Use Reset: Android and Armbian
 
 1. Disconnect power and the USB cable from the box.
 2. Hold the Reset button through the hole in the case.
-3. Connect the original power supply.
-4. Release Reset.
-5. Connect the box's black USB 2.0 port to the computer with a USB-A to USB-A cable.
-6. Check device detection. The stock bootloader usually reports `Loader` mode.
-
-If the computer does not detect the box, connect USB before applying power and repeat the procedure.
-Hold Reset while connecting USB and power. Release Reset after the computer detects the box.
-
-### From this Armbian build
-
-New images enter MaskROM when you hold Reset during startup:
-
-1. Disconnect power and USB.
-2. Hold Reset.
-3. Connect the black USB 2.0 port to the computer.
+3. Connect the box's black USB 2.0 port to the computer with a USB-A to USB-A cable.
 4. Connect the original power supply.
-5. Wait for `Maskrom` detection, then release Reset.
+5. Wait for device detection, then release Reset.
+
+The stock Android bootloader usually reports `Loader` mode.
+An Armbian bootloader with Reset support enters `Maskrom`.
+Button entry requires a working early bootloader.
 
 ### Reboot from a running Armbian system
 
@@ -40,9 +28,38 @@ sudo env SYSTEMCTL_SKIP_AUTO_KEXEC=1 SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1 \
 ```
 
 After reboot, the computer detects the box in Maskrom mode.
-The command requires the MaskROM support from this project.
+The command requires the `h96-maskrom` overlay.
 Read [MaskROM support](maskrom.md) for details.
-Button entry requires a working early bootloader. It cannot guarantee recovery after bootloader damage.
+
+### Enter Maskrom by erasing the bootloader
+
+After erasing the eMMC bootloader, BootROM enters Maskrom if no other storage contains valid boot firmware.
+The [Radxa documentation](https://docs.radxa.com/en/e/e24c/getting-started/install-os/maskrom/rkdevtool) describes this fallback.
+Armbian cannot boot again until you restore the bootloader or flash an image.
+
+The following procedure applies only to H96 Max V58 images from [release v2026.12.02](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/v2026.12.02).
+The reserved bootloader area extends from 32 KiB to 16 MiB, before the first partition.
+Run these commands on the box in a running Armbian system, for example through SSH.
+Confirm that `/dev/mmcblk0` is the intended eMMC and its first partition starts at sector `32768`:
+
+```bash
+sudo fdisk -l /dev/mmcblk0
+```
+
+Do not use the next command with a different partition layout.
+Prepare the Armbian image and `MiniLoaderAll.bin` on the computer first.
+Erase the bootloader area while preserving the partition table and first partition contents:
+
+```bash
+sudo dd if=/dev/zero of=/dev/mmcblk0 bs=512 seek=64 count=32704 conv=fsync
+```
+
+After a successful erase, shut down the box and disconnect power and USB.
+Connect the black USB 2.0 port to the computer and apply power without pressing Reset.
+If no other storage contains boot firmware, the computer detects `Maskrom`.
+
+Using `bs=1k count=8` without `seek` erases the first 8 KiB, including the partition table.
+It does not erase the bootloader in these images, which starts at sector `64`.
 
 ### If the early bootloader is damaged
 
