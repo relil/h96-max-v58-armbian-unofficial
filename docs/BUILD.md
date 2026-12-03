@@ -95,6 +95,12 @@ The installer preserves replaced files under `userpatches/.h96-backup/`.
 Existing build outputs remain available.
 Use a fresh pinned builder if conflicting legacy H96 patches remain.
 
+## Docker loop devices
+
+The support patch prevents `Unable to find free loop device` when Docker lacks a host loop node.
+Run the installer again to apply this patch to an existing builder.
+The patch creates the missing node inside Docker. It preserves existing loop attachments.
+
 ## Network proxy
 
 Pass proxy settings through the environment.

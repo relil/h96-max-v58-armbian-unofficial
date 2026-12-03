@@ -1,0 +1,36 @@
+--- a/lib/functions/image/loop.sh
++++ b/lib/functions/image/loop.sh
+@@ -76,6 +76,19 @@
+ 	return 0
+ }
+ 
++# Refresh a loop node before attaching an image inside Docker.
++function allocate_loop_device() {
++	local candidate
++	if [[ "${CONTAINER_COMPAT:-no}" == "yes" ]]; then
++		candidate=$(losetup --find) || return 1
++		# util-linux appends " (lost)" when the container lacks the device node.
++		candidate=${candidate%% *}
++		[[ "${candidate}" =~ ^/dev/loop[0-9]+$ ]] || return 1
++		CHECK_LOOP_FOR_SIZE=no check_loop_device "${candidate}" || return 1
++	fi
++	LOOP=$(losetup --show --partscan --find "$@")
++}
++
+ # write_uboot_to_loop_image <loopdev> <full_path_to_uboot_deb>
+ function write_uboot_to_loop_image() {
+ 
+--- a/lib/functions/image/partitioning.sh
++++ b/lib/functions/image/partitioning.sh
+@@ -290,9 +290,9 @@
+ 	declare -g LOOP
+ 	#--partscan is using to force the kernel for scaning partition table in preventing of partprobe errors
+ 	if [[ "$sfdisk_version_num" -ge "24100" ]]; then
+-		LOOP=$(losetup --show --partscan --find -b "$SECTOR_SIZE" "${SDCARD}".raw) || exit_with_error "Unable to find free loop device"
++		do_with_retries 5 allocate_loop_device -b "$SECTOR_SIZE" "${SDCARD}".raw || exit_with_error "Unable to find free loop device"
+ 	else
+-		LOOP=$(losetup --show --partscan --find "${SDCARD}".raw) || exit_with_error "Unable to find free loop device"
++		do_with_retries 5 allocate_loop_device "${SDCARD}".raw || exit_with_error "Unable to find free loop device"
+ 	fi
+ 	display_alert "Allocated loop device" "LOOP=${LOOP}"
+ 

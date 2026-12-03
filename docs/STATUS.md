@@ -21,7 +21,9 @@ Tested hardware: H96 Max V58, RK3588, 8 GiB RAM, Mali-G610.
 All ten Ubuntu 26.04 profiles and eleven Debian Forky profiles complete image builds.
 The other eleven Forky profiles stop on the unavailable `iotop` package in the initial run.
 The compatibility files select `iotop-c`. ARM64 APT resolves all 98 standard rootfs packages with this replacement.
-The second Forky run completes eleven images. Cinnamon exits with code 43 and produces no image.
+The second Forky run completes eleven images. Cinnamon installs successfully, but image creation exits with code 43.
+Docker cannot access the free loop device. The support patch refreshes the device node before allocation.
+An isolated Docker test reproduces the failure and passes with the patch. No image rebuild runs.
 Fresh image boot tests remain pending.
 The automatic media user selection awaits validation in a fresh image.
 The new libmali package family awaits a complete kernel build and boot test.

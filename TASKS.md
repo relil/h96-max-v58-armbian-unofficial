@@ -119,3 +119,10 @@ GitHub retains support validation. Image builds run locally.
 The original run retains all ten Ubuntu images and the Debian Forky minimal image.
 Image builds remain stopped at the user's request.
 Fresh image boot tests remain pending.
+
+## Debian Cinnamon image fix
+
+- [x] Find the failure after successful Cinnamon installation: Docker cannot access the free loop device.
+- [x] Patch loop allocation and update the local builder.
+- [x] Reproduce the failure and verify the patch with a temporary read-only file.
+- [x] Complete static checks and publish the fix. Do not start an image build.
