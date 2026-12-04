@@ -126,3 +126,12 @@ Fresh image boot tests remain pending.
 - [x] Patch loop allocation and update the local builder.
 - [x] Reproduce the failure and verify the patch with a temporary read-only file.
 - [x] Complete static checks and publish the fix. Do not start an image build.
+
+## Debian Cinnamon release addition
+
+- [x] Verify the completed image, matching kernel packages, and XZ integrity.
+- [x] Add Cinnamon to release v2026.12.02 and update both release notes.
+- [x] Verify 22 unique images, 35 assets, and matching GitHub SHA256 digests.
+- [x] Update release counts and build status in both READMEs.
+
+Existing binary assets and the release tag remain unchanged. No image build runs during publication.

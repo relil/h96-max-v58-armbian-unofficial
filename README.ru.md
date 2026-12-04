@@ -182,11 +182,11 @@ sudo env SYSTEMCTL_SKIP_AUTO_KEXEC=1 SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1 \
 
 ## Проверки и пакеты
 
-[Релиз образов Ubuntu и Debian](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/v2026.12.02) содержит 21 образ, MiniLoader и соответствующие пакеты ядра и U-Boot.
-Debian Forky Cinnamon отсутствует из-за ошибки сборки.
+[Релиз образов Ubuntu и Debian](https://github.com/relil/h96-max-v58-armbian-unofficial/releases/tag/v2026.12.02) содержит 22 образа, MiniLoader и соответствующие пакеты ядра и U-Boot.
+Образ Debian Forky Cinnamon добавлен в релиз 04.12.2026.
 
 Отдельные возможности проверены на H96 Max V58.
-Собраны все десять образов Ubuntu 26.04 и одиннадцать образов Debian Forky.
+Собраны все десять образов Ubuntu 26.04 и двенадцать образов Debian Forky.
 Проверка загрузки новых образов ещё не выполнена.
 Для Debian Forky Server и оболочек добавлена замена пакета `iotop` на `iotop-c`.
 Профили прошли проверку конфигурации. Проверка профилей не подтверждает установку пакетов или работу оболочки.
